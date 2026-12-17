@@ -111,14 +111,14 @@ export const PageHero: React.FC<PageHeroProps> = ({
           </p>
 
           <h1
-            className="mt-4 font-light uppercase tracking-[-0.04em] leading-[0.94] text-white"
+            className="mt-4 font-light uppercase tracking-[-0.04em] leading-[1.05] text-white [overflow-wrap:anywhere]"
             style={{ fontSize: 'clamp(2.2rem, 6vw, 5.4rem)' }}
           >
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden py-[0.05em]">
               <span className="page-hero-line block">{titleLine1}</span>
             </span>
             {titleLine2 && (
-              <span className="block overflow-hidden">
+              <span className="block overflow-hidden py-[0.05em]">
                 <span className="page-hero-line block text-white/85">{titleLine2}</span>
               </span>
             )}

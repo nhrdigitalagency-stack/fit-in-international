@@ -121,13 +121,19 @@ async function run() {
     pageHtml = pageHtml.replace('<html lang="fr">', `<html lang="${seo.lang}">`);
     pageHtml = pageHtml.replace(
       /<!-- fitin:seo:start -->[\s\S]*?<!-- fitin:seo:end -->/,
-      `<!-- fitin:seo:start -->\n    ${buildSeoHeadTags(seo)}\n    <!-- fitin:seo:end -->`,
+      () => `<!-- fitin:seo:start -->\n    ${buildSeoHeadTags(seo)}\n    <!-- fitin:seo:end -->`,
     );
-    pageHtml = pageHtml.replace('<!--app-html-->', appHtml);
+    pageHtml = pageHtml.replace('<!--app-html-->', () => appHtml);
 
     const targetPath = path.join(DIST_DIR, item.outFile);
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
     fs.writeFileSync(targetPath, pageHtml, 'utf8');
+
+    // Support hosts that resolve extensionless URLs to .html before trying directory indexes.
+    if (item.outFile.endsWith('/index.html')) {
+      const cleanUrlFile = item.outFile.replace(/\/index\.html$/, '.html');
+      fs.writeFileSync(path.join(DIST_DIR, cleanUrlFile), pageHtml, 'utf8');
+    }
   }
 
   const sitemapContent = generateSitemapXml();

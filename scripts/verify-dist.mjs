@@ -32,6 +32,11 @@ for (const entry of EXPECTED_FILES) {
   assert.ok(fs.existsSync(fullPath), `Missing prerendered file: ${entry.file}`);
   const html = fs.readFileSync(fullPath, 'utf8');
 
+  if (entry.file.endsWith('/index.html')) {
+    const cleanUrlFile = entry.file.replace(/\/index\.html$/, '.html');
+    assert.equal(fs.readFileSync(path.join(distDir, cleanUrlFile), 'utf8'), html, `Wrong clean URL page for ${entry.file}`);
+  }
+
   const langMatch = html.match(/<html lang="([^"]+)">/);
   assert.equal(langMatch?.[1], entry.lang, `Incorrect html lang in ${entry.file}`);
 

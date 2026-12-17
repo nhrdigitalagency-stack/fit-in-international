@@ -92,10 +92,17 @@ export const ScrollManager: React.FC<ScrollManagerProps> = ({ children }) => {
   useEffect(() => {
     let attempts = 0;
     let pollTimer: number | undefined;
+    const fragment = location.hash.slice(1);
+    let targetId = fragment;
+
+    try {
+      targetId = decodeURIComponent(fragment);
+    } catch {
+      // Keep the literal fragment if it contains malformed encoding.
+    }
 
     const tryHashScroll = () => {
-      if (!location.hash) return false;
-      const el = document.querySelector(location.hash) as HTMLElement | null;
+      const el = document.getElementById(targetId);
       if (el) {
         const isServicesRoute =
           location.pathname === '/services' || location.pathname === '/en/services';
@@ -107,7 +114,7 @@ export const ScrollManager: React.FC<ScrollManagerProps> = ({ children }) => {
     };
 
     const runScroll = () => {
-      if (location.hash) {
+      if (targetId) {
         if (!tryHashScroll() && attempts < 8) {
           attempts += 1;
           pollTimer = window.setTimeout(runScroll, 80);
