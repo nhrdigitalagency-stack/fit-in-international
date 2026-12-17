@@ -134,6 +134,16 @@
   }
 }
 
+.volta-hero-gradient {
+  background-color: #081b48;
+  background-image: radial-gradient(
+    ellipse 90% 75% at 72% 78%,
+    #2463bf 0%,
+    #103686 38%,
+    #081b48 78%
+  );
+}
+
 .volta-cta-gradient {
   background: linear-gradient(125deg, #081b48 0%, #143f91 52%, #2463bf 100%);
 }

@@ -147,6 +147,12 @@ async function run() {
       const h1Visible = await page.locator('h1').first().isVisible();
       assert.equal(h1Visible, true, `H1 not visible on ${rt.path}`);
 
+      if (!rt.name.startsWith('home')) {
+        const hero = page.locator('.volta-hero-gradient').filter({ has: page.locator('h1') });
+        const backgroundColor = await hero.evaluate((element) => getComputedStyle(element).backgroundColor);
+        assert.equal(backgroundColor, 'rgb(8, 27, 72)', `Missing dark hero background on ${rt.path}`);
+      }
+
       // Run axe-core WCAG 2.2 AA check
       await page.addScriptTag({ content: axeSource });
       const axeResults = await page.evaluate(async () => {
