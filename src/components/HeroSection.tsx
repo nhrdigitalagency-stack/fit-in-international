@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PARALLAX_INTENSITY } from '../animations/config';
 import { EASE } from '../animations/easings';
@@ -31,7 +31,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
 
   const [videoSupported, setVideoSupported] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const [videoPaused, setVideoPaused] = useState(false);
 
   const { reducedMotion, parallaxFactor, hasPlayedIntro, markIntroPlayed } =
     useMotionContext();
@@ -45,11 +44,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
   useEffect(() => {
     const video = videoRef.current;
     if (!showVideo || !video) return;
-    if (videoPaused) {
-      video.pause();
-      return;
-    }
-
     let active = true;
     const play = () => {
       video.play().catch((error: DOMException) => {
@@ -73,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
       observer?.disconnect();
       video.pause();
     };
-  }, [showVideo, videoPaused]);
+  }, [showVideo]);
 
   // Orchestrated Level 1 Signature Entrance + Multi-layer Parallax into Section 02
   useEffect(() => {
@@ -134,19 +128,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang, reducedMotion, parallaxFactor]);
 
-  const headlineWords =
-    lang === 'fr'
-      ? ['RÉVÉLEZ', 'VOTRE', 'POTENTIEL']
-      : ['BUILD', 'YOUR', 'BEST', 'SELF'];
+  const headline = lang === 'fr' ? 'Révélez votre potentiel' : 'Build your best self';
+  const welcomeHeadline = lang === 'fr' ? 'Bienvenue chez FIT IN' : 'Welcome to FIT IN';
 
   const athleteDescription =
     lang === 'fr'
-      ? 'Athlète FIT IN International réalisant un tirage à l’haltère en position de planche'
-      : 'FIT IN International athlete performing a dumbbell plank row';
-  const pauseLabel = lang === 'fr' ? 'Mettre l’animation en pause' : 'Pause animation';
-  const playLabel = lang === 'fr' ? 'Reprendre l’animation' : 'Play animation';
+      ? 'Athlète FIT IN International en position de pompe'
+      : 'FIT IN International athlete in a push-up position';
 
-return (
+  return (
     <section id="hero" className="bg-white dark:bg-[#060911] p-2 sm:p-3 transition-colors duration-300">
       <div
         ref={containerRef}
@@ -160,12 +150,13 @@ return (
               FIT IN International · Yaoundé
             </p>
             <h1
+              key={lang}
               ref={titleWrapRef}
-              aria-label={headlineWords.join(' ')}
+              aria-label={`${headline}. ${welcomeHeadline}`}
               className="fit-hero-title font-light uppercase text-white"
             >
-              <span aria-hidden="true">
-                {headlineWords.map((word, index) => (
+              <span aria-hidden="true" className="fit-hero-title-opening">
+                {headline.split(' ').map((word, index) => (
                   <React.Fragment key={word}>
                     {index > 0 && ' '}
                     <span className="fit-hero-word inline-block">
@@ -174,6 +165,7 @@ return (
                   </React.Fragment>
                 ))}
               </span>
+              <span aria-hidden="true" className="fit-hero-title-welcome">{welcomeHeadline}</span>
             </h1>
           </div>
 
@@ -203,16 +195,6 @@ return (
                 />
               )}
             </div>
-            {showVideo && (
-              <button
-                type="button"
-                onClick={() => setVideoPaused((paused) => !paused)}
-                aria-label={videoPaused ? playLabel : pauseLabel}
-                className="absolute bottom-2 left-4 grid size-11 place-items-center rounded-full border border-white/40 bg-[#061729]/90 text-white transition-colors hover:bg-[#184989] focus-visible:outline-2 focus-visible:outline-offset-2 sm:left-7"
-              >
-                {videoPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-              </button>
-            )}
           </div>
         </div>
 

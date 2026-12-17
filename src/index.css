@@ -60,10 +60,51 @@
 }
 
 .fit-hero-title {
+  display: grid;
+  align-items: center;
   font-size: clamp(2.45rem, 7.5vw, 8rem);
   line-height: 0.96;
   letter-spacing: -0.055em;
   text-shadow: 0 6px 30px rgb(3 14 29 / 40%);
+}
+
+.fit-hero-title-opening,
+.fit-hero-title-welcome {
+  grid-area: 1 / 1;
+  text-wrap: balance;
+}
+
+.fit-hero-title-welcome {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fit-hero-title-opening {
+    animation: fit-hero-title-out 480ms ease-in 3.2s forwards;
+  }
+
+  .fit-hero-title-welcome {
+    animation: fit-hero-title-in 760ms ease-out 3.6s forwards;
+  }
+}
+
+@keyframes fit-hero-title-out {
+  to {
+    opacity: 0;
+    translate: 0 -0.12em;
+  }
+}
+
+@keyframes fit-hero-title-in {
+  from {
+    opacity: 0;
+    translate: 0 0.12em;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 .fit-hero-word {
