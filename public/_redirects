@@ -1,0 +1,37 @@
+# Permanent 301 redirects from legacy WordPress site URLs (fitininternational.com)
+/fr/maison              /                              301
+/fr/maison/             /                              301
+/experience             /en/about                      301
+/experience/            /en/about                      301
+/fr/experience-2        /a-propos                      301
+/fr/experience-2/       /a-propos                      301
+/training               /en/services#fitness           301
+/training/              /en/services#fitness           301
+/fr/entrainement        /services#fitness              301
+/fr/entrainement/       /services#fitness              301
+/fr/cours               /#schedule                     301
+/fr/cours/              /#schedule                     301
+/membership             /en/#membership                301
+/membership/            /en/#membership                301
+/fr/adhesion            /#membership                   301
+/fr/adhesion/           /#membership                   301
+/fr/contact-2           /contact                       301
+/fr/contact-2/          /contact                       301
+/hello-world            /evenements                    301
+/hello-world/           /evenements                    301
+
+# Permanent 301 redirects from obsolete/legacy project paths
+/services/fitness       /services#fitness              301
+/services/wellness      /services#wellness             301
+/services/clinique      /services#clinique             301
+/services/coffee-shop   /services#coffee-shop          301
+/services/salle-reunion /services#salle-de-reunion     301
+/coachs                 /a-propos#coaches              301
+/planning               /#schedule                     301
+/abonnements            /#membership                   301
+/faq                    /#faq                          301
+/reservation            /contact                       301
+/evenements/*           /evenements                    301
+
+# Note: No global "/* /index.html 200" catch-all.
+# Valid routes are statically prerendered (HTTP 200); unknown routes fall back to /404.html (HTTP 404).

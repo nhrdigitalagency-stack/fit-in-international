@@ -1,0 +1,6 @@
+{
+  "name": "FIT IN International",
+  "description": "FIT IN International (FIT IN Wellness Club) — Club privé de fitness, bien-être, soins Ithrive et coworking à Golf Bastos, Yaoundé.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
