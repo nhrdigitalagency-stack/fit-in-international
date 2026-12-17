@@ -48,8 +48,8 @@
 }
 
 .fit-hero {
-  min-height: calc(100svh - 1rem);
-  padding-block-start: clamp(5.5rem, 11svh, 7.5rem);
+  min-height: 100svh;
+  padding-block-start: clamp(5.25rem, 11svh, 7.5rem);
   background: #061729;
 }
 
@@ -112,36 +112,25 @@
 }
 
 .fit-hero-stage {
-  width: min(100%, 76rem, max(36rem, 113svh));
+  width: min(100%, 90rem, 141svh);
   margin-block-start: clamp(0.5rem, 2svh, 1.25rem);
 }
 
 .fit-hero-media {
+  aspect-ratio: 2.18;
   mask-image:
-    linear-gradient(to bottom, transparent, #000 19%, #000 88%, transparent),
-    linear-gradient(to right, transparent, #000 11%, #000 95%, transparent);
+    linear-gradient(to bottom, transparent, #000 18%, #000 86%, transparent),
+    linear-gradient(to right, transparent, #000 9%, #000 94%, transparent);
   mask-composite: intersect;
 }
 
 @media (max-width: 639px) {
-  .fit-hero {
-    min-height: min(calc(100svh - 1rem), 48rem);
-  }
-
   .fit-hero-stage {
-    margin-block-start: -0.5rem;
+    width: min(106%, 141svh);
   }
-}
 
-@media (min-width: 640px) {
-  .fit-hero {
-    min-height: calc(100svh - 1.5rem);
-  }
-}
-
-@media (min-width: 768px) {
-  .fit-hero-stage {
-    margin-block-start: clamp(-3.25rem, -5svh, -1.25rem);
+  .fit-hero-media {
+    aspect-ratio: 16 / 9;
   }
 }
 

@@ -137,10 +137,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
       : 'FIT IN International athlete in a push-up position';
 
   return (
-    <section id="hero" className="bg-white dark:bg-[#060911] p-2 sm:p-3 transition-colors duration-300">
+    <section id="hero">
       <div
         ref={containerRef}
-        className="fit-hero relative isolate flex w-full flex-col justify-between overflow-hidden rounded-[24px] text-white sm:rounded-[32px]"
+        className="fit-hero relative isolate flex w-full flex-col overflow-hidden text-white"
       >
         <div ref={glowRef} aria-hidden="true" className="fit-hero-glow pointer-events-none absolute inset-0" />
 
@@ -170,7 +170,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
           </div>
 
           <div ref={athleteRef} className="fit-hero-stage relative">
-            <div className="fit-hero-media aspect-video w-full">
+            <div className="fit-hero-media w-full">
               {showVideo ? (
                 <video
                   ref={videoRef}
@@ -181,7 +181,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
                   poster={MEDIA_ASSETS.hero.fallbackImage}
                   onError={() => setVideoFailed(true)}
                   aria-label={athleteDescription}
-                  className="block size-full select-none object-contain"
+                  className="block size-full select-none object-cover object-[center_72%]"
                 />
               ) : (
                 <img
@@ -191,14 +191,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
                   alt={athleteDescription}
                   fetchPriority="high"
                   decoding="async"
-                  className="block size-full select-none object-contain"
+                  className="block size-full select-none object-cover object-[center_72%]"
                 />
               )}
             </div>
           </div>
         </div>
 
-        <div className="relative z-30 mx-auto grid w-full max-w-[1536px] gap-4 px-5 pt-4 pb-6 sm:px-9 sm:pb-8 lg:grid-cols-[1fr_auto_1fr] lg:items-end">
+        <div className="relative z-30 mx-auto grid w-full max-w-[1536px] gap-x-4 gap-y-3 px-5 py-4 sm:grid-cols-2 sm:items-end sm:px-9 sm:pb-6 lg:grid-cols-[1fr_auto_1fr]">
           <div ref={actionsRef} className="flex flex-wrap items-center gap-2.5">
             <Link
               to={localizePath('/a-propos', lang)}
@@ -217,7 +217,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
             </MagneticButton>
           </div>
 
-          <div ref={subtitleRef} className="-order-1 lg:order-0 lg:text-center">
+          <div ref={subtitleRef} className="-order-1 sm:col-span-2 lg:order-0 lg:col-span-1 lg:text-center">
             <p className="text-sm font-medium text-white sm:text-base">
               {lang === 'fr' ? 'Fitness · Wellness · Clinique' : 'Fitness · Wellness · Clinic'}
             </p>
@@ -226,7 +226,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
           <Link
             ref={clinicCardRef}
             to={localizePath('/services#clinique', lang)}
-            className="group flex max-w-[280px] items-center gap-3 rounded-2xl border border-white/20 bg-[#173C74]/60 px-3 py-2.5 transition-colors duration-300 hover:bg-[#1B4CA1] lg:mr-28 lg:justify-self-end"
+            className="group flex max-w-[280px] items-center gap-3 rounded-2xl border border-white/20 bg-[#173C74]/60 px-3 py-2.5 transition-colors duration-300 hover:bg-[#1B4CA1] sm:mr-28 sm:justify-self-end"
           >
             <span className="text-xl font-light tracking-tight text-white tabular-nums">−10%</span>
             <span className="text-[11px] leading-snug text-white/90">
