@@ -294,7 +294,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onOpenBooking 
               <p className="srv-reveal font-mono text-xs uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
                 01 · {fitness.eyebrow[lang]}
               </p>
-              <AnimatedText mode="mask">
+              <AnimatedText mode="scroll-color">
                 <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.02] text-[#080808] dark:text-[#F4F6FB]">
                   {fitness.headline}
                 </h2>
@@ -344,7 +344,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onOpenBooking 
                 <p className="srv-reveal font-mono text-xs uppercase tracking-wider text-[#7BB0FF]">
                   02 · {wellness.eyebrow[lang]}
                 </p>
-                <AnimatedText mode="mask" className="mt-3">
+                <AnimatedText mode="scroll-color" className="scroll-color-on-navy mt-3">
                   <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.02]">
                     {wellness.headline}
                   </h2>
@@ -401,7 +401,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onOpenBooking 
               <p className="srv-reveal font-mono text-xs uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
                 03 · {clinic.eyebrow[lang]}
               </p>
-              <AnimatedText mode="mask">
+              <AnimatedText mode="scroll-color">
                 <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.02] text-[#080808] dark:text-[#F4F6FB]">
                   {clinic.headline}
                 </h2>
@@ -528,7 +528,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onOpenBooking 
               <p className="srv-reveal font-mono text-xs uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
                 04 · {coffee.eyebrow[lang]}
               </p>
-              <AnimatedText mode="mask">
+              <AnimatedText mode="scroll-color">
                 <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.02] text-[#080808] dark:text-[#F4F6FB]">
                   {coffee.headline}
                 </h2>
@@ -616,7 +616,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onOpenBooking 
               <p className="srv-reveal font-mono text-xs uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
                 05 · {meeting.eyebrow[lang]}
               </p>
-              <AnimatedText mode="mask">
+              <AnimatedText mode="scroll-color">
                 <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.02] text-[#080808] dark:text-[#F4F6FB]">
                   {meeting.headline}
                 </h2>

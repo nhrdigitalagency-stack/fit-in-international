@@ -14,6 +14,7 @@ import { SCROLL_DEFAULTS } from '../animations/config';
 import { EASE } from '../animations/easings';
 import { createHairlineDraw } from '../animations/scroll';
 import { localizePath } from '../config/routes';
+import { MEDIA_ASSETS } from '../config/media';
 import { CONTACT_INFO } from '../data/contact';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { createEventId, trackEvent } from '../lib/analytics';
@@ -33,6 +34,7 @@ import {
 import { BookingContext, Lang } from '../types';
 import { SEOHead } from '../components/shared/SEOHead';
 import { PageHero } from '../components/animations/PageHero';
+import { AnimatedText } from '../components/animations/AnimatedText';
 import { MagneticButton } from '../components/animations/MagneticButton';
 import { useMotionContext } from '../components/animations/MotionProvider';
 
@@ -279,6 +281,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang, onOpenBooking })
             ? 'Notre équipe vous accueille à Golf Bastos · Mont Fébé, Yaoundé et répond rapidement à vos demandes concernant nos espaces, abonnements, événements et visites.'
             : 'Our reception team welcomes your inquiries in Golf Bastos · Mont Fébé, Yaoundé regarding our spaces, memberships, events and private tour slots.'
         }
+        image={MEDIA_ASSETS.about.mainImage}
+        imageAlt=""
       />
 
       <section className="py-14 sm:py-20 px-5 sm:px-8">
@@ -616,9 +620,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang, onOpenBooking })
                 <MapPin className="h-4 w-4" aria-hidden="true" />
                 <span>GOLF BASTOS · MONT FÉBÉ · YAOUNDÉ</span>
               </div>
-              <h2 className="text-3xl font-light tracking-tight">
-                {lang === 'fr' ? 'Se rendre chez FIT IN' : 'Visiting FIT IN'}
-              </h2>
+              <AnimatedText mode="scroll-color" className="scroll-color-on-navy">
+                <h2 className="text-3xl font-light tracking-tight">
+                  {lang === 'fr' ? 'Se rendre chez FIT IN' : 'Visiting FIT IN'}
+                </h2>
+              </AnimatedText>
               <p className="text-sm text-white/80 max-w-lg">
                 {CONTACT_INFO.addressVerificationNote[lang]}
               </p>
@@ -661,11 +667,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang, onOpenBooking })
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
                 {lang === 'fr' ? 'VISITE PRIVÉE' : 'PRIVATE TOUR'}
               </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-light tracking-tight text-[#080808] dark:text-[#F4F6FB]">
-                {lang === 'fr'
-                  ? 'Réserver une visite guidée du club.'
-                  : 'Book a guided walkthrough.'}
-              </h2>
+              <AnimatedText mode="scroll-color" className="mt-2">
+                <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#080808] dark:text-[#F4F6FB]">
+                  {lang === 'fr'
+                    ? 'Réserver une visite guidée du club.'
+                    : 'Book a guided walkthrough.'}
+                </h2>
+              </AnimatedText>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#5E626E] dark:text-[#94A3B8]">
                 {lang === 'fr'
                   ? 'Utilisez notre assistant de réservation pour choisir votre créneau, découvrir la salle ou demander la disponibilité d’un espace.'

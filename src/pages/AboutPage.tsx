@@ -209,7 +209,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ lang, onOpenBooking }) => 
             <p className="font-mono text-[11px] uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
               {lang === 'fr' ? 'QUI SOMMES-NOUS ?' : 'WHO WE ARE'}
             </p>
-            <AnimatedText mode="mask">
+            <AnimatedText mode="scroll-color">
               <h2 className="text-3xl sm:text-4xl font-light tracking-[-0.03em] leading-[1.12] text-[#080808] dark:text-[#F4F6FB]">
                 {lang === 'fr'
                   ? 'Une expérience globale pensée pour ceux qui exigent cohérence et sérénité.'
@@ -236,7 +236,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ lang, onOpenBooking }) => 
             <p className="font-mono text-[11px] uppercase tracking-wider text-[#8A8D98] dark:text-[#7F8BA3]">
               {lang === 'fr' ? 'NOTRE PHILOSOPHIE' : 'OUR PHILOSOPHY'}
             </p>
-            <AnimatedText mode="mask" className="mt-2">
+            <AnimatedText mode="scroll-color" className="mt-2">
               <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] text-[#080808] dark:text-[#F4F6FB]">
                 {lang === 'fr' ? 'Quatre piliers directeurs.' : 'Four Guiding Pillars.'}
               </h2>
@@ -279,7 +279,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ lang, onOpenBooking }) => 
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
                 {lang === 'fr' ? 'VISION & ENGAGEMENTS' : 'VISION & COMMITMENTS'}
               </p>
-              <AnimatedText mode="mask" className="mt-2">
+              <AnimatedText mode="scroll-color" className="mt-2">
                 <h2 className="text-3xl sm:text-4xl font-light tracking-[-0.03em] text-[#080808] dark:text-[#F4F6FB]">
                   {lang === 'fr'
                     ? 'Qualité d’accueil, progression et confort.'
@@ -318,7 +318,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ lang, onOpenBooking }) => 
             <p className="font-mono text-[11px] uppercase tracking-wider text-[#7BB0FF]">
               {lang === 'fr' ? 'NOS INFRASTRUCTURES' : 'OUR FACILITIES'}
             </p>
-            <AnimatedText mode="mask">
+            <AnimatedText mode="scroll-color" className="scroll-color-on-navy">
               <h2 className="text-3xl sm:text-4xl font-light tracking-[-0.03em] leading-[1.1]">
                 {lang === 'fr'
                   ? 'Des espaces pensés du plateau sportif jusqu’à la détente.'

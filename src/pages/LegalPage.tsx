@@ -4,6 +4,7 @@ import { localizePath } from '../config/routes';
 import { CONTACT_INFO } from '../data/contact';
 import { Lang } from '../types';
 import { SEOHead } from '../components/shared/SEOHead';
+import { AnimatedText } from '../components/animations/AnimatedText';
 
 interface LegalPageProps {
   lang: Lang;
@@ -15,16 +16,16 @@ export const LegalPage: React.FC<LegalPageProps> = ({ lang }) => {
       <SEOHead routeKey="legal" path={localizePath('/mentions-legales', lang)} lang={lang} />
 
       <div className="mx-auto max-w-3xl space-y-8">
-        <div className="space-y-3 border-b border-[#080808]/10 dark:border-white/12 pb-8">
+        <AnimatedText mode="fade" immediate className="space-y-3 border-b border-[#080808]/10 dark:border-white/12 pb-8">
           <p className="font-mono text-[11px] uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
             FIT IN INTERNATIONAL
           </p>
           <h1 className="text-4xl sm:text-5xl font-light tracking-[-0.03em]">
             {lang === 'fr' ? 'Mentions légales' : 'Legal Notice'}
           </h1>
-        </div>
+        </AnimatedText>
 
-        <div className="space-y-5 text-sm leading-relaxed text-[#363942] dark:text-[#CBD5E1]">
+        <AnimatedText mode="fade" immediate delay={0.12} className="space-y-5 text-sm leading-relaxed text-[#363942] dark:text-[#CBD5E1]">
           <p>
             <strong>{lang === 'fr' ? 'Éditeur :' : 'Publisher:'}</strong> FIT IN INTERNATIONAL —{' '}
             {CONTACT_INFO.location[lang]}
@@ -60,7 +61,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ lang }) => {
                 : '• Company registration number (RCCM / Tax ID), exact street address and publication director.'}
             </p>
           </div>
-        </div>
+        </AnimatedText>
 
         <Link
           to={localizePath('/', lang)}

@@ -1,15 +1,18 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { EASE } from '../animations/easings';
 import { runFlipLayout } from '../animations/transitions';
+import { MEDIA_ASSETS } from '../config/media';
 import { localizePath } from '../config/routes';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS, GalleryCategory } from '../data/gallery';
 import { BookingContext, Lang } from '../types';
 import { SEOHead } from '../components/shared/SEOHead';
 import { PageHero } from '../components/animations/PageHero';
+import { AnimatedText } from '../components/animations/AnimatedText';
 import { useMotionContext } from '../components/animations/MotionProvider';
 import { GalleryLightbox } from '../components/gallery/GalleryLightbox';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 gsap.registerPlugin(Flip);
 
@@ -25,7 +28,6 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ lang, onOpenBooking })
   const filterBarRef = useRef<HTMLDivElement>(null);
   const cardsFlipState = useRef<Flip.FlipState | null>(null);
   const pillFlipState = useRef<Flip.FlipState | null>(null);
-  const hasPlayedInitialRef = useRef(false);
   const { reducedMotion } = useMotionContext();
 
   const visibleItems =
@@ -33,29 +35,24 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ lang, onOpenBooking })
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === filter);
 
-  useEffect(() => {
-    if (hasPlayedInitialRef.current) return;
-    hasPlayedInitialRef.current = true;
-    if (reducedMotion || !gridRef.current) return;
-
-    const ctx = gsap.context(() => {
+  useScrollAnimation(gridRef, (ctx) => {
+    const photos = ctx.selector?.('.gallery-card-reveal') ?? [];
+    photos.forEach((photo) => {
       gsap.fromTo(
-        '.gallery-grid-card',
-        { y: 24, opacity: 0, scale: 0.98 },
+        photo,
+        { y: 14, opacity: 0.65 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
-          stagger: 0.055,
-          duration: 0.62,
+          duration: 0.58,
           ease: EASE.outCrisp,
-          clearProps: 'transform',
+          clearProps: 'transform,opacity',
+          immediateRender: false,
+          scrollTrigger: { trigger: photo, start: 'top 94%', once: true },
         },
       );
-    }, gridRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
+    });
+  }, [filter]);
 
   useLayoutEffect(() => {
     if (reducedMotion) {
@@ -116,6 +113,8 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ lang, onOpenBooking })
             ? 'Découvrez en photos nos espaces à Yaoundé et les moments forts de la communauté FIT IN.'
             : 'Explore our Yaoundé club and highlights from the FIT IN community in photos.'
         }
+        image={MEDIA_ASSETS.facilities.lounge}
+        imageAlt=""
       />
 
       <section className="py-10 sm:py-14 px-5 sm:px-8">
@@ -161,21 +160,21 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ lang, onOpenBooking })
                 type="button"
                 data-flip-id={item.id}
                 onClick={() => setLightboxIdx(idx)}
-                className="gallery-grid-card group block w-full text-left overflow-hidden rounded-[24px] bg-[#F2F2F4] dark:bg-[#101625] border border-[#080808]/8 dark:border-white/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2463BF]"
+                className="gallery-grid-card secondary-media-card block w-full text-left overflow-hidden rounded-[24px] bg-[#F2F2F4] dark:bg-[#101625] border border-[#080808]/8 dark:border-white/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2463BF]"
               >
-                <figure>
+                <figure className="gallery-card-reveal">
                   <div className="overflow-hidden bg-[#081B48]">
                     <img
                       src={item.src}
                       alt={item.title[lang]}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      className={`w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 ${
+                      className={`w-full object-cover ${
                         item.aspect === 'portrait' ? 'aspect-[4/5]' : 'aspect-[16/11]'
                       }`}
                     />
                   </div>
-                  <figcaption className="p-5 space-y-1.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5">
+                  <figcaption className="media-hover-caption p-5 space-y-1.5">
                     <p className="text-[10px] font-mono uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
                       {item.categoryLabel[lang]}
                     </p>
@@ -192,11 +191,13 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ lang, onOpenBooking })
       <section className="px-5 sm:px-8 pb-16">
         <div className="mx-auto max-w-[1320px] rounded-[28px] bg-[#F2F2F4] dark:bg-[#101625] border border-transparent dark:border-white/10 p-8 sm:p-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#080808] dark:text-[#F4F6FB]">
-              {lang === 'fr'
-                ? 'Envie de découvrir les lieux en vrai ?'
-                : 'Ready to tour the spaces in person?'}
-            </h2>
+            <AnimatedText mode="scroll-color">
+              <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#080808] dark:text-[#F4F6FB]">
+                {lang === 'fr'
+                  ? 'Envie de découvrir les lieux en vrai ?'
+                  : 'Ready to tour the spaces in person?'}
+              </h2>
+            </AnimatedText>
             <p className="mt-1 text-xs sm:text-sm text-[#5E626E] dark:text-[#94A3B8]">
               {lang === 'fr'
                 ? 'Planifiez une visite guidée avec notre équipe à Yaoundé.'

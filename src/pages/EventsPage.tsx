@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { SCROLL_DEFAULTS } from '../animations/config';
 import { EASE } from '../animations/easings';
 import { animateModalIn } from '../animations/transitions';
+import { MEDIA_ASSETS } from '../config/media';
 import { localizePath } from '../config/routes';
 import {
   CLUB_EVENTS,
@@ -241,20 +242,22 @@ export const EventsPage: React.FC<EventsPageProps> = ({ lang, onOpenBooking }) =
             ? 'Rencontres communautaires, campagnes de sensibilisation santé et journées thématiques organisées au sein de FIT IN International à Yaoundé.'
             : 'Community gatherings, health awareness campaigns and themed club days hosted at FIT IN International in Yaoundé.'
         }
+        image={MEDIA_ASSETS.events.blueMotion}
+        imageAlt=""
       />
 
       <section className="py-14 sm:py-20 px-5 sm:px-8">
         <div className="mx-auto max-w-[1320px] space-y-16">
           {/* Featured Event / Recent Retrospective */}
           {featuredEntry && (
-            <div className="evt-featured-shell overflow-hidden rounded-[28px] bg-[#081B48] text-white grid lg:grid-cols-12">
+            <div className="evt-featured-shell secondary-media-card overflow-hidden rounded-[28px] bg-[#081B48] text-white grid lg:grid-cols-12">
               <div className="lg:col-span-6 relative min-h-[280px] overflow-hidden">
                 {featuredEntry.event.image ? (
                   <img
                     src={featuredEntry.event.image}
                     alt={featuredEntry.event.title}
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
                   <div className="h-full w-full bg-[#133A88]" />
@@ -275,7 +278,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ lang, onOpenBooking }) =
                     <span aria-hidden="true">·</span>
                     <span>{featuredEntry.event.dateDisplay[lang]}</span>
                   </div>
-                  <AnimatedText mode="mask">
+                  <AnimatedText mode="scroll-color" className="scroll-color-on-navy">
                     <h2 className="text-3xl sm:text-4xl font-light tracking-tight">
                       {featuredEntry.event.title}
                     </h2>
@@ -328,9 +331,11 @@ export const EventsPage: React.FC<EventsPageProps> = ({ lang, onOpenBooking }) =
           {/* Filterable Events List */}
           <div className="evt-list-container">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#080808]/10 dark:border-white/12">
-              <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#080808] dark:text-[#F4F6FB]">
-                {lang === 'fr' ? 'Agenda & Rétrospective' : 'Calendar & Past Editions'}
-              </h2>
+              <AnimatedText mode="scroll-color">
+                <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#080808] dark:text-[#F4F6FB]">
+                  {lang === 'fr' ? 'Agenda & Rétrospective' : 'Calendar & Past Editions'}
+                </h2>
+              </AnimatedText>
               <div ref={filterBarRef} className="flex flex-wrap gap-2">
                 {(['all', 'upcoming', 'past'] as const).map((st) => {
                   const active = statusFilter === st;
@@ -398,7 +403,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ lang, onOpenBooking }) =
                   {filteredEvents.map(({ event: ev, temporal }) => (
                     <article
                       key={ev.id}
-                      className="evt-card-anim grid gap-6 rounded-[26px] bg-[#F2F2F4] dark:bg-[#101625] border border-transparent dark:border-white/10 p-6 sm:p-8 lg:grid-cols-12 lg:items-center transition-colors hover:bg-[#EAEAEF] dark:hover:bg-[#161E31]"
+                      className="evt-card-anim secondary-media-card grid gap-6 rounded-[26px] bg-[#F2F2F4] dark:bg-[#101625] border border-transparent dark:border-white/10 p-6 sm:p-8 lg:grid-cols-12 lg:items-center transition-colors hover:bg-[#EAEAEF] dark:hover:bg-[#161E31]"
                     >
                       <div className="lg:col-span-2 overflow-hidden">
                         <span className="font-mono text-[11px] uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
@@ -416,7 +421,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ lang, onOpenBooking }) =
                             alt={ev.title}
                             loading="lazy"
                             referrerPolicy="no-referrer"
-                            className="h-52 w-full rounded-2xl object-cover transition-transform duration-500 hover:scale-[1.03]"
+                            className="h-52 w-full rounded-2xl object-cover"
                           />
                         ) : (
                           <div className="h-52 w-full rounded-2xl bg-[#081B48] p-6 flex flex-col justify-between text-white">

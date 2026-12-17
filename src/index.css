@@ -144,6 +144,59 @@
   );
 }
 
+.page-hero-photo img {
+  object-position: 67% 46%;
+}
+
+.page-hero-photo::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(0deg, rgb(8 27 72 / 88%), transparent 75%),
+    linear-gradient(95deg, #081b48 5%, rgb(8 27 72 / 90%) 42%, rgb(8 27 72 / 34%) 100%);
+}
+
+.page-hero-depth {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .page-hero-depth {
+    position: absolute;
+    inset: 5% -2% 0 auto;
+    display: grid;
+    width: 46%;
+    pointer-events: none;
+    place-items: center;
+  }
+
+  .page-hero-depth::before {
+    position: absolute;
+    width: 62%;
+    height: 28%;
+    border: 1px solid rgb(228 184 100 / 42%);
+    border-radius: 50%;
+    transform: rotate(-24deg);
+    content: '';
+  }
+
+  .page-hero-depth:has(canvas[data-ready])::before {
+    visibility: hidden;
+  }
+
+  .page-hero-depth canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+
+  .page-hero-depth canvas[data-ready] {
+    opacity: 1;
+  }
+}
+
 .volta-cta-gradient {
   background: linear-gradient(125deg, #081b48 0%, #143f91 52%, #2463bf 100%);
 }
@@ -163,6 +216,16 @@
 
 .dark .scroll-color-text {
   --scroll-ink-muted: #858fa1;
+}
+
+.scroll-color-text.scroll-color-on-navy {
+  --scroll-ink-muted: #a4b5d5;
+}
+
+.scroll-color-text .anim-word-window {
+  clip-path: none;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -248,6 +311,22 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .secondary-media-card img {
+    transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .secondary-media-card:is(:hover, :focus-within) img {
+    scale: 1.06;
+  }
+
+  .secondary-media-card .media-hover-caption {
+    transition: translate 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .secondary-media-card:is(:hover, :focus-within) .media-hover-caption {
+    translate: 0 -4px;
+  }
+
   .media-hover-image { transition: scale 850ms cubic-bezier(0.16, 1, 0.3, 1); }
   .media-hover-caption { transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1); }
   .media-hover-arrow { transition: translate 450ms cubic-bezier(0.16, 1, 0.3, 1); }
