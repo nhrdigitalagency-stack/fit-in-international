@@ -12,7 +12,7 @@ interface AnimatedTextProps {
   className?: string;
   delay?: number;
   immediate?: boolean;
-  mode?: 'mask' | 'words' | 'fade';
+  mode?: 'mask' | 'words' | 'fade' | 'scroll-color';
   text?: string;
 }
 
@@ -52,6 +52,25 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
     const dist = isMobile ? MOTION_DISTANCE.mobile.base : MOTION_DISTANCE.desktop.base;
 
     const ctx = gsap.context(() => {
+      if (mode === 'scroll-color') {
+        gsap.fromTo(
+          el.querySelectorAll('.anim-word-inner'),
+          { '--word-ink': 0 },
+          {
+            '--word-ink': 1,
+            stagger: { amount: 0.9 },
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              end: 'center 48%',
+              scrub: true,
+            },
+          },
+        );
+        return;
+      }
+
       if (mode === 'words') {
         const wordEls = el.querySelectorAll('.anim-word-inner');
         if (wordEls.length > 0) {
@@ -129,8 +148,8 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
   }, [delay, immediate, isMobile, mode, reducedMotion, text]);
 
   return (
-    <div ref={ref} className={className}>
-      {mode === 'words' ? wrapWords(text ?? children) : children}
+    <div ref={ref} className={mode === 'scroll-color' ? `scroll-color-text ${className}` : className}>
+      {mode === 'words' || mode === 'scroll-color' ? wrapWords(text ?? children) : children}
     </div>
   );
 };

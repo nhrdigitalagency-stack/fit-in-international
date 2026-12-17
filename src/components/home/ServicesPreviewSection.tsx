@@ -51,10 +51,10 @@ export const ServicesPreviewSection: React.FC<ServicesPreviewSectionProps> = ({ 
             <p className="font-mono text-[11px] uppercase tracking-wider text-[#8A8D98] dark:text-[#7F8BA3]">
               {lang === 'fr' ? 'CINQ UNIVERS · UN MÊME LIEU' : 'FIVE UNIVERSES · ONE ADDRESS'}
             </p>
-            <AnimatedText key={lang} mode="words" className="mt-2">
+            <AnimatedText key={lang} mode="scroll-color" className="mt-2">
               <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.06] text-[#080808] dark:text-[#F4F6FB]">
                 {lang === 'fr' ? 'Nos espaces,' : 'Five Worlds,'}{' '}
-                <span className="text-[#8A8D98] dark:text-[#7F8BA3]">
+                <span className="text-[#17498C] dark:text-[#8CBAFF]">
                   {lang === 'fr' ? 'pensés pour durer.' : 'Under One Roof.'}
                 </span>
               </h2>

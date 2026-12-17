@@ -175,7 +175,7 @@ export const MembershipPricingSection: React.FC<MembershipPricingSectionProps> =
             <p className="pricing-header-anim font-mono text-[11px] uppercase tracking-wider text-[#8A8D98] dark:text-[#7F8BA3]">
               {lang === 'fr' ? 'ABONNEMENTS' : 'MEMBERSHIPS'}
             </p>
-            <AnimatedText key={lang} mode="words" className="mt-2">
+            <AnimatedText key={lang} mode="scroll-color" className="mt-2">
               <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.06] text-[#080808] dark:text-[#F4F6FB]">
                 {lang === 'fr' ? 'INVESTISSEZ EN VOUS.' : 'INVEST IN YOURSELF.'}
               </h2>

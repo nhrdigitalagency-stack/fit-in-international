@@ -130,12 +130,12 @@ export const HomeIntroSection: React.FC<HomeIntroSectionProps> = ({ lang }) => {
             {lang === 'fr' ? 'INTRODUCTION FIT IN' : 'WELCOME TO FIT IN'}
           </p>
 
-          <AnimatedText key={lang} mode="words" className="mt-3">
+          <AnimatedText key={lang} mode="scroll-color" className="mt-3">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-light leading-[1.12] tracking-[-0.03em] text-[#080808] dark:text-[#F4F6FB]">
               {lang === 'fr'
                 ? 'Bien plus qu’une salle de sport : '
                 : 'More than a gym: '}
-              <span className="text-[#8A8D98] dark:text-[#7F8BA3]">
+              <span className="text-[#17498C] dark:text-[#8CBAFF]">
                 {lang === 'fr'
                   ? 'une adresse unique à Yaoundé réunissant performance, détente, santé et art de vivre.'
                   : 'one Yaoundé destination uniting training, thermal calm, clinical care and lifestyle.'}

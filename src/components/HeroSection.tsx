@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Pause, Play } from 'lucide-react';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PARALLAX_INTENSITY } from '../animations/config';
 import { EASE } from '../animations/easings';
@@ -146,72 +146,51 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
   const pauseLabel = lang === 'fr' ? 'Mettre l’animation en pause' : 'Pause animation';
   const playLabel = lang === 'fr' ? 'Reprendre l’animation' : 'Play animation';
 
-  return (
+return (
     <section id="hero" className="bg-white dark:bg-[#060911] p-2 sm:p-3 transition-colors duration-300">
       <div
         ref={containerRef}
-        className="relative min-h-[calc(100vh-1rem)] sm:min-h-[calc(100vh-1.5rem)] w-full overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#081B48] flex flex-col justify-between text-white pt-24 sm:pt-28 lg:pt-32"
+        className="fit-hero relative isolate flex w-full flex-col justify-between overflow-hidden rounded-[24px] text-white sm:rounded-[32px]"
       >
-        <div
-          ref={glowRef}
-          aria-hidden="true"
-          className="volta-hero-gradient pointer-events-none absolute inset-0"
-        />
+        <div ref={glowRef} aria-hidden="true" className="fit-hero-glow pointer-events-none absolute inset-0" />
 
-        {/* Title and athlete video */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-3 sm:px-6 pt-2 pb-4">
-          <div className="relative z-10 w-full text-center select-none pointer-events-none">
+        <div className="relative flex flex-1 flex-col items-center justify-center">
+          <div className="pointer-events-none relative z-20 w-full px-3 text-center sm:px-6">
+            <p className="hero-micro-fact mb-4 text-xs font-medium uppercase tracking-[0.17em] text-white/90">
+              FIT IN International · Yaoundé
+            </p>
             <h1
               ref={titleWrapRef}
-              aria-label={lang === 'fr' ? 'RÉVÉLEZ VOTRE POTENTIEL' : 'BUILD YOUR BEST SELF'}
-              className="font-light uppercase tracking-[-0.045em] leading-[0.9] text-white/95"
-              style={{
-                fontSize:
-                  lang === 'fr'
-                    ? 'clamp(2.1rem, 7.1vw, 7.2rem)'
-                    : 'clamp(2.35rem, 8vw, 8.2rem)',
-              }}
+              aria-label={headlineWords.join(' ')}
+              className="fit-hero-title font-light uppercase text-white"
             >
-              <span className="sr-only">
-                {lang === 'fr' ? 'RÉVÉLEZ VOTRE POTENTIEL' : 'BUILD YOUR BEST SELF'}
-              </span>
-              <span aria-hidden="true" className="inline-flex flex-wrap justify-center gap-x-[0.2em]">
-                {headlineWords.map((word, idx) => (
-                  <span key={`${word}-${idx}`} className="inline-block overflow-hidden py-1">
-                    <span className="hero-title-word inline-block">{word}</span>
-                  </span>
+              <span aria-hidden="true">
+                {headlineWords.map((word, index) => (
+                  <React.Fragment key={word}>
+                    {index > 0 && ' '}
+                    <span className="fit-hero-word inline-block">
+                      <span className="hero-title-word inline-block">{word}</span>
+                    </span>
+                  </React.Fragment>
                 ))}
               </span>
             </h1>
           </div>
 
-          <div
-            ref={athleteRef}
-            className="relative z-20 mt-3 flex w-full max-w-[900px] justify-center pointer-events-none sm:mt-5"
-          >
-            <div className="relative aspect-video w-full max-w-[min(100%,72svh)] overflow-hidden rounded-2xl bg-[#061729] ring-1 ring-white/15 sm:max-w-[min(82%,80svh)] lg:max-w-[min(82%,85svh)]">
+          <div ref={athleteRef} className="fit-hero-stage relative">
+            <div className="fit-hero-media aspect-video w-full">
               {showVideo ? (
-                <>
-                  <video
-                    ref={videoRef}
-                    src={MEDIA_ASSETS.hero.videoMp4}
-                    muted
-                    loop
-                    playsInline
-                    poster={MEDIA_ASSETS.hero.fallbackImage}
-                    onError={() => setVideoFailed(true)}
-                    aria-label={athleteDescription}
-                    className="block size-full select-none object-contain"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setVideoPaused((paused) => !paused)}
-                    aria-label={videoPaused ? playLabel : pauseLabel}
-                    className="pointer-events-auto absolute right-3 bottom-3 grid size-10 place-items-center rounded-full border border-white/40 bg-[#081B48] text-white hover:bg-[#1B4CA1] focus-visible:outline-2 focus-visible:outline-offset-2"
-                  >
-                    {videoPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-                  </button>
-                </>
+                <video
+                  ref={videoRef}
+                  src={MEDIA_ASSETS.hero.videoMp4}
+                  muted
+                  loop
+                  playsInline
+                  poster={MEDIA_ASSETS.hero.fallbackImage}
+                  onError={() => setVideoFailed(true)}
+                  aria-label={athleteDescription}
+                  className="block size-full select-none object-contain"
+                />
               ) : (
                 <img
                   src={MEDIA_ASSETS.hero.fallbackImage}
@@ -224,37 +203,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
                 />
               )}
             </div>
-            <div className="hero-micro-fact absolute inset-x-0 top-full mt-2 hidden text-center text-[11px] leading-tight text-white/85 md:block">
-              <p className="font-medium text-white">
-                {lang === 'fr' ? 'Fitness · Wellness · Clinique' : 'Fitness · Wellness · Clinic'}
-              </p>
-              <p className="text-white/65">Yaoundé · Cameroun</p>
-            </div>
-          </div>
-
-          {/* Layer 3: Micro Facts aligned cleanly in hero plane */}
-          <div className="hidden md:flex items-center justify-between w-full max-w-[1320px] px-4 lg:px-8 absolute top-[56%] left-1/2 -translate-x-1/2 z-20 pointer-events-none text-[11px] leading-tight text-white/85">
-            <div className="hero-micro-fact">
-              <p className="font-medium text-white">Gym · Sauna · Hammam</p>
-              <p className="text-white/65">
-                {lang === 'fr' ? 'Lobby & Salle de réunion' : 'Lobby & Meeting Room'}
-              </p>
-            </div>
-            <div className="hero-micro-fact text-right pr-4 lg:pr-10">
-              <p className="font-medium text-white">
-                {lang === 'fr' ? 'Visite sur rendez-vous' : 'Guided Club Tour'}
-              </p>
-              <p className="text-white/65">FIT IN International</p>
-            </div>
+            {showVideo && (
+              <button
+                type="button"
+                onClick={() => setVideoPaused((paused) => !paused)}
+                aria-label={videoPaused ? playLabel : pauseLabel}
+                className="absolute bottom-2 left-4 grid size-11 place-items-center rounded-full border border-white/40 bg-[#061729]/90 text-white transition-colors hover:bg-[#184989] focus-visible:outline-2 focus-visible:outline-offset-2 sm:left-7"
+              >
+                {videoPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Bottom Row: CTAs Left + Editorial Subtitle Center + Blue -10% Card Right */}
-        <div className="relative z-30 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between px-5 pb-6 sm:px-9 sm:pb-8">
+        <div className="relative z-30 mx-auto grid w-full max-w-[1536px] gap-4 px-5 pt-4 pb-6 sm:px-9 sm:pb-8 lg:grid-cols-[1fr_auto_1fr] lg:items-end">
           <div ref={actionsRef} className="flex flex-wrap items-center gap-2.5">
             <Link
               to={localizePath('/a-propos', lang)}
-              className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+              className="rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-white/20"
             >
               {lang === 'fr' ? 'Découvrir FIT IN' : 'Discover FIT IN'}
             </Link>
@@ -262,48 +228,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
               <button
                 type="button"
                 onClick={onBookVisit}
-                className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#081B48] hover:bg-white/90 transition-colors cursor-pointer"
+                className="cursor-pointer rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#081B48] transition-colors hover:bg-white/90"
               >
                 {lang === 'fr' ? 'Réserver une visite' : 'Book a Visit'}
               </button>
             </MagneticButton>
           </div>
 
-          <div ref={subtitleRef} className="text-left sm:text-center">
-            <p className="text-lg sm:text-xl font-light leading-tight text-white">
-              Fitness. Wellness.
-              <span className="block font-medium">Lifestyle.</span>
+          <div ref={subtitleRef} className="-order-1 lg:order-0 lg:text-center">
+            <p className="text-sm font-medium text-white sm:text-base">
+              {lang === 'fr' ? 'Fitness · Wellness · Clinique' : 'Fitness · Wellness · Clinic'}
             </p>
           </div>
 
           <Link
             ref={clinicCardRef}
             to={localizePath('/services#clinique', lang)}
-            className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-[#1B4CA1]/75 p-3.5 backdrop-blur-md max-w-[290px] hover:bg-[#1B4CA1]/90 transition-all duration-300 hover:-translate-y-0.5"
+            className="group flex max-w-[280px] items-center gap-3 rounded-2xl border border-white/20 bg-[#173C74]/60 px-3 py-2.5 transition-colors duration-300 hover:bg-[#1B4CA1] lg:mr-28 lg:justify-self-end"
           >
-            <div className="flex-1 min-w-0">
-              <p className="text-2xl font-light tracking-tight text-white tabular-nums">
-                -10%
-              </p>
-              <div className="mt-1.5 flex items-center" aria-hidden="true">
-                <span className="h-4 w-4 rounded-full border border-white/60 transition-transform duration-300 group-hover:translate-x-0.5" />
-                <span className="-ml-1.5 h-4 w-4 rounded-full border border-white/60 transition-transform duration-300 group-hover:translate-x-1" />
-                <span className="-ml-1.5 h-4 w-4 rounded-full border border-white/60 transition-transform duration-300 group-hover:translate-x-1.5" />
-              </div>
-              <p className="mt-2 text-[10px] leading-snug text-white/80">
-                {lang === 'fr'
-                  ? 'Avantage membres à la Clinique FIT IN (selon conditions)'
-                  : 'Member privilege at FIT IN Clinic (subject to terms)'}
-              </p>
-            </div>
-            <img
-              src={MEDIA_ASSETS.hero.miniCardImage}
-              width={64}
-              height={80}
-              alt="Coffee Shop FIT IN International"
-              referrerPolicy="no-referrer"
-              className="h-20 w-16 rounded-xl object-cover shrink-0 border border-white/15 transition-transform duration-500 group-hover:scale-105"
-            />
+            <span className="text-xl font-light tracking-tight text-white tabular-nums">−10%</span>
+            <span className="text-[11px] leading-snug text-white/90">
+              {lang === 'fr'
+                ? 'Avantage membres à la Clinique FIT IN (selon conditions)'
+                : 'Member privilege at FIT IN Clinic (subject to terms)'}
+            </span>
+            <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
       </div>
