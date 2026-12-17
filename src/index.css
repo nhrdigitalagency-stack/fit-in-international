@@ -61,6 +61,122 @@
   background: linear-gradient(125deg, #081b48 0%, #143f91 52%, #2463bf 100%);
 }
 
+.anim-word-window,
+.anim-word-inner {
+  display: inline-block;
+}
+
+.anim-word-window {
+  clip-path: inset(-0.11em -0.07em -0.15em);
+}
+
+.pricing-orbit {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pricing-orbit rect {
+  x: 1px;
+  y: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  rx: 25px;
+  fill: none;
+}
+
+.pricing-orbit-track {
+  stroke: #c79642;
+  stroke-width: 1.5px;
+}
+
+.pricing-orbit-trail,
+.pricing-orbit-core,
+.pricing-orbit-highlight {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pricing-orbit-trail,
+  .pricing-orbit-core,
+  .pricing-orbit-highlight {
+    display: initial;
+    stroke-linecap: round;
+    animation: pricing-orbit-lap 5s linear infinite;
+  }
+
+  .pricing-orbit[data-visible='false'] rect {
+    animation-play-state: paused;
+  }
+
+  .pricing-orbit-trail {
+    --orbit-offset: 0;
+    stroke: #edae47;
+    stroke-opacity: 0.32;
+    stroke-width: 6px;
+    stroke-dasharray: 17 83;
+  }
+
+  .pricing-orbit-core {
+    --orbit-offset: -6;
+    stroke: #eeb450;
+    stroke-width: 2.5px;
+    stroke-dasharray: 11 89;
+  }
+
+  .pricing-orbit-highlight {
+    --orbit-offset: -13;
+    stroke: #fff0ba;
+    stroke-width: 2.5px;
+    stroke-dasharray: 4 96;
+  }
+
+  @keyframes pricing-orbit-lap {
+    from { stroke-dashoffset: calc(var(--orbit-offset) * 1px); }
+    to { stroke-dashoffset: calc((var(--orbit-offset) - 100) * 1px); }
+  }
+}
+
+.media-hover:focus-visible {
+  outline: 2px solid #3a7ae0;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .media-hover-image { transition: scale 850ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .media-hover-caption { transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .media-hover-arrow { transition: translate 450ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .media-hover:is(:hover, :focus-visible) .media-hover-image { scale: 1.075; }
+  .media-hover:is(:hover, :focus-visible) .media-hover-caption { translate: 0 -5px; }
+  .media-hover:is(:hover, :focus-visible) .media-hover-arrow { translate: 4px 0; }
+
+  .media-hover::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 32%);
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 400ms ease;
+  }
+
+  .media-hover:is(:hover, :focus-visible)::after { opacity: 1; }
+
+  .pricing-card {
+    transition: translate 380ms, box-shadow 380ms, border-color 380ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pricing-card:is(:hover, :focus-within) {
+    translate: 0 -5px;
+    box-shadow: 0 16px 32px -20px rgb(11 32 78 / 48%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

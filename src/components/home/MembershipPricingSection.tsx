@@ -38,9 +38,10 @@ export const MembershipPricingSection: React.FC<MembershipPricingSectionProps> =
   const [selectedPlanId, setSelectedPlanId] = useState<MembershipPlan['id']>('premium');
   const [isExistingMember, setIsExistingMember] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const orbitRef = useRef<SVGSVGElement>(null);
   const periodFlipState = useRef<Flip.FlipState | null>(null);
   const hasSwitchedPeriodRef = useRef(false);
-  const { reducedMotion } = useMotionContext();
+  const { isMobile, reducedMotion } = useMotionContext();
 
   useScrollAnimation(sectionRef, () => {
     gsap.fromTo(
@@ -60,24 +61,22 @@ export const MembershipPricingSection: React.FC<MembershipPricingSectionProps> =
       },
     );
 
-    gsap.fromTo(
-      '.pricing-card-anim',
-      { y: 36, opacity: 0, scale: 0.98 },
-      {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        stagger: 0.1,
-        duration: 0.72,
-        ease: EASE.outCrisp,
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '.pricing-cards-grid',
-          start: SCROLL_DEFAULTS.start,
-          once: true,
+    gsap.utils.toArray<HTMLElement>('.pricing-card-anim', sectionRef.current ?? undefined).forEach((card, index) => {
+      gsap.fromTo(
+        card,
+        { y: 34, opacity: 0, scale: 0.985 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          delay: isMobile ? 0 : index * 0.10,
+          duration: 0.78,
+          ease: EASE.outCrisp,
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: card, start: SCROLL_DEFAULTS.start, once: true },
         },
-      },
-    );
+      );
+    });
 
     gsap.fromTo(
       '.pricing-calc-anim',
@@ -95,7 +94,19 @@ export const MembershipPricingSection: React.FC<MembershipPricingSectionProps> =
         },
       },
     );
-  });
+  }, [isMobile]);
+
+  useEffect(() => {
+    const orbit = orbitRef.current;
+    if (!orbit || reducedMotion || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      orbit.dataset.visible = String(entry.isIntersecting);
+    });
+    observer.observe(orbit);
+
+    return () => observer.disconnect();
+  }, [reducedMotion, selectedPlanId]);
 
   useLayoutEffect(() => {
     if (reducedMotion || !periodFlipState.current) {
@@ -159,12 +170,12 @@ export const MembershipPricingSection: React.FC<MembershipPricingSectionProps> =
       className="bg-[#FFFFFF] dark:bg-[#060911] text-[#080808] dark:text-[#F4F6FB] py-16 sm:py-24 px-5 sm:px-8 transition-colors duration-300"
     >
       <div className="mx-auto max-w-[1320px]">
-        <div className="pricing-header-anim flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#8A8D98] dark:text-[#7F8BA3]">
+            <p className="pricing-header-anim font-mono text-[11px] uppercase tracking-wider text-[#8A8D98] dark:text-[#7F8BA3]">
               {lang === 'fr' ? 'ABONNEMENTS' : 'MEMBERSHIPS'}
             </p>
-            <AnimatedText mode="mask" className="mt-2">
+            <AnimatedText key={lang} mode="words" className="mt-2">
               <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.06] text-[#080808] dark:text-[#F4F6FB]">
                 {lang === 'fr' ? 'INVESTISSEZ EN VOUS.' : 'INVEST IN YOURSELF.'}
               </h2>
@@ -174,7 +185,7 @@ export const MembershipPricingSection: React.FC<MembershipPricingSectionProps> =
           <div
             role="group"
             aria-label={lang === 'fr' ? 'Périodicité' : 'Billing cycle'}
-            className="inline-flex items-center gap-1 rounded-full bg-[#F2F2F4] dark:bg-[#141B2D] p-1.5 self-start md:self-auto"
+            className="pricing-header-anim inline-flex items-center gap-1 rounded-full bg-[#F2F2F4] dark:bg-[#141B2D] p-1.5 self-start md:self-auto"
           >
             {periods.map((period) => {
               const active = billingPeriod === period.key;
@@ -204,7 +215,7 @@ export const MembershipPricingSection: React.FC<MembershipPricingSectionProps> =
           </div>
         </div>
 
-        <div className="pricing-cards-grid mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {MEMBERSHIP_PLANS.map((plan) => {
             const isDark = Boolean(plan.featured);
             const isSelected = selectedPlanId === plan.id;
@@ -214,12 +225,20 @@ export const MembershipPricingSection: React.FC<MembershipPricingSectionProps> =
             return (
               <article
                 key={plan.id}
-                className={`pricing-card-anim relative flex flex-col justify-between rounded-[26px] p-7 sm:p-8 transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 ${
+                className={`pricing-card-anim pricing-card relative flex flex-col justify-between rounded-[26px] p-7 sm:p-8 ${
                   isDark
                     ? 'bg-[#080808] dark:bg-[#081B48] text-white border border-transparent dark:border-[#2463BF]/40'
                     : 'bg-[#FFFFFF] dark:bg-[#101625] text-[#080808] dark:text-[#F4F6FB] border border-[#080808]/10 dark:border-white/12 hover:border-[#080808]/25 dark:hover:border-white/25'
-                } ${isSelected ? 'ring-2 ring-[#2463BF] ring-offset-2 dark:ring-offset-[#060911]' : ''}`}
+                }`}
               >
+                {isSelected && (
+                  <svg ref={orbitRef} className="pricing-orbit" aria-hidden="true" focusable="false">
+                    <rect className="pricing-orbit-track" />
+                    <rect className="pricing-orbit-trail" pathLength="100" />
+                    <rect className="pricing-orbit-core" pathLength="100" />
+                    <rect className="pricing-orbit-highlight" pathLength="100" />
+                  </svg>
+                )}
                 {isDark && (
                   <span className="absolute top-6 right-6 rounded-full bg-[#2463BF] px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-white">
                     ALL-INCLUSIVE

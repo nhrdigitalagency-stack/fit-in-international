@@ -146,8 +146,8 @@ export const MEDIA_REGISTRY: MediaRegistryEntry[] = [
  */
 export const MEDIA_ASSETS = {
   hero: {
-    videoWebm: '/videos/hero-athlete-dumbbell-row.webm',
-    fallbackImage: '/images/hero/hero-athlete-poster.webp',
+    videoMp4: '/videos/hero-athlete-dumbbell-row.mp4',
+    fallbackImage: '/images/hero/hero-athlete-dumbbell-row-poster.webp',
     miniCardImage: '/images/facilities/coffee-shop-fit-in-yaounde.webp',
     ogImage: 'https://fitininternational.com/images/hero/og-fit-in-yaounde.jpg',
   },

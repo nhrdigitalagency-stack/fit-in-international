@@ -21,43 +21,22 @@ export const ServicesPreviewSection: React.FC<ServicesPreviewSectionProps> = ({ 
   const sectionRef = useRef<HTMLElement>(null);
 
   useScrollAnimation(sectionRef, () => {
-    gsap.fromTo(
-      '.srv-lead-card',
-      { clipPath: 'inset(6% 0% 6% 0%)', opacity: 0.5, y: 24 },
-      {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        opacity: 1,
-        y: 0,
-        stagger: 0.14,
-        duration: 0.88,
-        ease: EASE.outCrisp,
-        clearProps: 'transform,clipPath',
-        scrollTrigger: {
-          trigger: '.srv-grid',
-          start: SCROLL_DEFAULTS.start,
-          once: true,
+    gsap.utils.toArray<HTMLElement>('.srv-card', sectionRef.current ?? undefined).forEach((card, index) => {
+      gsap.fromTo(
+        card,
+        { clipPath: 'inset(0% 0% 12% 0% round 26px)', opacity: 0.45, y: 28 },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 26px)',
+          opacity: 1,
+          y: 0,
+          delay: (index % 2) * 0.10,
+          duration: 0.86,
+          ease: EASE.outCrisp,
+          clearProps: 'transform,opacity,clipPath',
+          scrollTrigger: { trigger: card, start: SCROLL_DEFAULTS.start, once: true },
         },
-      },
-    );
-
-    gsap.fromTo(
-      '.srv-secondary-card',
-      { y: 34, opacity: 0, scale: 0.98 },
-      {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        stagger: 0.1,
-        duration: 0.72,
-        ease: EASE.out,
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '.srv-secondary-card',
-          start: SCROLL_DEFAULTS.start,
-          once: true,
-        },
-      },
-    );
+      );
+    });
   });
 
   return (
@@ -72,7 +51,7 @@ export const ServicesPreviewSection: React.FC<ServicesPreviewSectionProps> = ({ 
             <p className="font-mono text-[11px] uppercase tracking-wider text-[#8A8D98] dark:text-[#7F8BA3]">
               {lang === 'fr' ? 'CINQ UNIVERS · UN MÊME LIEU' : 'FIVE UNIVERSES · ONE ADDRESS'}
             </p>
-            <AnimatedText mode="mask" className="mt-2">
+            <AnimatedText key={lang} mode="words" className="mt-2">
               <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.06] text-[#080808] dark:text-[#F4F6FB]">
                 {lang === 'fr' ? 'Nos espaces,' : 'Five Worlds,'}{' '}
                 <span className="text-[#8A8D98] dark:text-[#7F8BA3]">
@@ -96,17 +75,17 @@ export const ServicesPreviewSection: React.FC<ServicesPreviewSectionProps> = ({ 
           </Link>
         </div>
 
-        <div className="srv-grid mt-12 grid gap-5 lg:grid-cols-12">
+        <div className="mt-12 grid gap-5 lg:grid-cols-12">
           {SERVICES_UNIVERSES.map((srv, idx) => {
             const isLead = idx < 2;
             const colClass = isLead
-              ? 'srv-lead-card lg:col-span-6 aspect-[16/11]'
-              : 'srv-secondary-card lg:col-span-4 aspect-[4/4.3]';
+              ? 'lg:col-span-6 aspect-[16/11]'
+              : 'lg:col-span-4 aspect-[4/4.3]';
             return (
               <Link
                 key={srv.id}
                 to={localizePath(`/services#${srv.anchor}`, lang)}
-                className={`group relative overflow-hidden rounded-[26px] bg-[#081B48] ${colClass}`}
+                className={`srv-card media-hover relative overflow-hidden rounded-[26px] bg-[#081B48] ${colClass}`}
               >
                 {srv.image ? (
                   <img
@@ -114,12 +93,12 @@ export const ServicesPreviewSection: React.FC<ServicesPreviewSectionProps> = ({ 
                     alt={srv.title[lang]}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                    className="media-hover-image h-full w-full object-cover"
                   />
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="volta-hero-gradient h-full w-full flex items-center justify-center p-8"
+                    className="media-hover-image volta-hero-gradient h-full w-full flex items-center justify-center p-8"
                   >
                     <span className="font-light tracking-[-0.05em] text-7xl text-white/12 select-none">
                       {srv.num}
@@ -128,7 +107,7 @@ export const ServicesPreviewSection: React.FC<ServicesPreviewSectionProps> = ({ 
                 )}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/25 to-transparent transition-opacity duration-300 group-hover:opacity-95"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/25 to-transparent"
                 />
                 <div
                   aria-hidden="true"
@@ -137,14 +116,14 @@ export const ServicesPreviewSection: React.FC<ServicesPreviewSectionProps> = ({ 
                 <span className="absolute top-4 left-5 font-mono text-xs text-white/85">
                   {srv.num}
                 </span>
-                <div className="absolute inset-x-0 bottom-0 p-6 text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
+                <div className="media-hover-caption absolute inset-x-0 bottom-0 p-6 text-white">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-white/70">
                     {srv.eyebrow[lang]}
                   </p>
                   <div className="mt-1.5 flex items-center justify-between gap-4">
                     <h3 className="text-xl font-medium tracking-tight">{srv.title[lang]}</h3>
                     <ArrowRight
-                      className="h-4 w-4 shrink-0 text-white/80 transition-transform duration-300 group-hover:translate-x-1.5"
+                      className="media-hover-arrow h-4 w-4 shrink-0 text-white/80"
                       aria-hidden="true"
                     />
                   </div>

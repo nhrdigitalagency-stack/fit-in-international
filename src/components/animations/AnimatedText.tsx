@@ -16,6 +16,24 @@ interface AnimatedTextProps {
   text?: string;
 }
 
+function wrapWords(content: React.ReactNode): React.ReactNode {
+  return React.Children.map(content, (child) => {
+    if (typeof child === 'string') {
+      return child.split(/(\s+)/).map((part, index) =>
+        /\S/.test(part) ? (
+          <span key={index} className="anim-word-window">
+            <span className="anim-word-inner">{part}</span>
+          </span>
+        ) : part,
+      );
+    }
+    if (React.isValidElement<{ children?: React.ReactNode }>(child) && child.props.children) {
+      return React.cloneElement(child, {}, wrapWords(child.props.children));
+    }
+    return child;
+  });
+}
+
 export const AnimatedText: React.FC<AnimatedTextProps> = ({
   children,
   className = '',
@@ -34,7 +52,7 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
     const dist = isMobile ? MOTION_DISTANCE.mobile.base : MOTION_DISTANCE.desktop.base;
 
     const ctx = gsap.context(() => {
-      if (mode === 'words' && text) {
+      if (mode === 'words') {
         const wordEls = el.querySelectorAll('.anim-word-inner');
         if (wordEls.length > 0) {
           gsap.fromTo(
@@ -44,10 +62,10 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
               yPercent: 0,
               opacity: 1,
               duration: MOTION_DURATION.base + 0.08,
-              stagger: MOTION_STAGGER.words,
+              stagger: MOTION_STAGGER.tight,
               delay,
               ease: EASE.outCrisp,
-              clearProps: 'transform',
+              clearProps: 'transform,opacity',
               scrollTrigger: immediate
                 ? undefined
                 : {
@@ -110,25 +128,9 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
     return () => ctx.revert();
   }, [delay, immediate, isMobile, mode, reducedMotion, text]);
 
-  if (mode === 'words' && text) {
-    const words = text.split(' ');
-    return (
-      <div ref={ref} className={className} aria-label={text}>
-        <span className="sr-only">{text}</span>
-        <span aria-hidden="true">
-          {words.map((word, i) => (
-            <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom mr-[0.26em]">
-              <span className="anim-word-inner inline-block">{word}</span>
-            </span>
-          ))}
-        </span>
-      </div>
-    );
-  }
-
   return (
     <div ref={ref} className={className}>
-      {children}
+      {mode === 'words' ? wrapWords(text ?? children) : children}
     </div>
   );
 };

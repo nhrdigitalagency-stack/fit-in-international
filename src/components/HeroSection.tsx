@@ -39,7 +39,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
 
   useEffect(() => {
     const probe = document.createElement('video');
-    setVideoSupported(Boolean(probe.canPlayType('video/webm; codecs="vp9"')));
+    setVideoSupported(Boolean(probe.canPlayType('video/mp4')));
   }, []);
 
   useEffect(() => {
@@ -74,16 +74,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
       video.pause();
     };
   }, [showVideo, videoPaused]);
-
-  const checkVideoTransparency = (event: React.SyntheticEvent<HTMLVideoElement>) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 1;
-    const context = canvas.getContext('2d');
-    if (!context) return;
-    // Some decoders play VP9 but discard the WebM alpha channel.
-    context.drawImage(event.currentTarget, 0, 0, 1, 1, 0, 0, 1, 1);
-    if (context.getImageData(0, 0, 1, 1).data[3] !== 0) setVideoFailed(true);
-  };
 
   // Orchestrated Level 1 Signature Entrance + Multi-layer Parallax into Section 02
   useEffect(() => {
@@ -153,8 +143,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
     lang === 'fr'
       ? 'Athlète FIT IN International réalisant un tirage à l’haltère en position de planche'
       : 'FIT IN International athlete performing a dumbbell plank row';
-  const athleteMediaClass =
-    'w-[90%] sm:w-[82%] max-h-[40vh] sm:max-h-[45vh] lg:max-h-[48vh] h-auto aspect-[120/67] object-contain select-none';
   const pauseLabel = lang === 'fr' ? 'Mettre l’animation en pause' : 'Pause animation';
   const playLabel = lang === 'fr' ? 'Reprendre l’animation' : 'Play animation';
 
@@ -170,7 +158,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
           className="volta-hero-gradient pointer-events-none absolute inset-0"
         />
 
-        {/* Monumental Title + Layered Cutout Athlete with explicit Header clearance */}
+        {/* Title and athlete video */}
         <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-3 sm:px-6 pt-2 pb-4">
           <div className="relative z-10 w-full text-center select-none pointer-events-none">
             <h1
@@ -199,42 +187,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onBookVisit }) =
 
           <div
             ref={athleteRef}
-            className="relative z-20 -mt-4 sm:-mt-8 lg:-mt-14 w-full max-w-[900px] pointer-events-none flex justify-center"
+            className="relative z-20 mt-3 flex w-full max-w-[900px] justify-center pointer-events-none sm:mt-5"
           >
-            {showVideo ? (
-              <>
-                <video
-                  ref={videoRef}
-                  src={MEDIA_ASSETS.hero.videoWebm}
-                  muted
-                  loop
-                  playsInline
-                  poster={MEDIA_ASSETS.hero.fallbackImage}
-                  onLoadedData={checkVideoTransparency}
-                  onError={() => setVideoFailed(true)}
-                  aria-label={athleteDescription}
-                  className={athleteMediaClass}
+            <div className="relative aspect-video w-full max-w-[min(100%,72svh)] overflow-hidden rounded-2xl bg-[#061729] ring-1 ring-white/15 sm:max-w-[min(82%,80svh)] lg:max-w-[min(82%,85svh)]">
+              {showVideo ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    src={MEDIA_ASSETS.hero.videoMp4}
+                    muted
+                    loop
+                    playsInline
+                    poster={MEDIA_ASSETS.hero.fallbackImage}
+                    onError={() => setVideoFailed(true)}
+                    aria-label={athleteDescription}
+                    className="block size-full select-none object-contain"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setVideoPaused((paused) => !paused)}
+                    aria-label={videoPaused ? playLabel : pauseLabel}
+                    className="pointer-events-auto absolute right-3 bottom-3 grid size-10 place-items-center rounded-full border border-white/40 bg-[#081B48] text-white hover:bg-[#1B4CA1] focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    {videoPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+                  </button>
+                </>
+              ) : (
+                <img
+                  src={MEDIA_ASSETS.hero.fallbackImage}
+                  width={960}
+                  height={540}
+                  alt={athleteDescription}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="block size-full select-none object-contain"
                 />
-                <button
-                  type="button"
-                  onClick={() => setVideoPaused((paused) => !paused)}
-                  aria-label={videoPaused ? playLabel : pauseLabel}
-                  className="pointer-events-auto absolute -bottom-6 right-[4%] grid size-9 place-items-center rounded-full border border-white/40 bg-[#081B48] text-white hover:bg-[#1B4CA1] focus-visible:outline-2 focus-visible:outline-offset-2 md:bottom-2"
-                >
-                  {videoPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-                </button>
-              </>
-            ) : (
-              <img
-                src={MEDIA_ASSETS.hero.fallbackImage}
-                width={960}
-                height={536}
-                alt={athleteDescription}
-                fetchPriority="high"
-                decoding="async"
-                className={athleteMediaClass}
-              />
-            )}
+              )}
+            </div>
             <div className="hero-micro-fact absolute inset-x-0 top-full mt-2 hidden text-center text-[11px] leading-tight text-white/85 md:block">
               <p className="font-medium text-white">
                 {lang === 'fr' ? 'Fitness · Wellness · Clinique' : 'Fitness · Wellness · Clinic'}

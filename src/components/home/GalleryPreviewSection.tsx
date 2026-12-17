@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SCROLL_DEFAULTS } from '../../animations/config';
+import { MM_QUERIES, SCROLL_DEFAULTS } from '../../animations/config';
 import { EASE } from '../../animations/easings';
 import { localizePath } from '../../config/routes';
 import { GALLERY_ITEMS } from '../../data/gallery';
@@ -22,8 +22,9 @@ export const GalleryPreviewSection: React.FC<GalleryPreviewSectionProps> = ({ la
   const previewItems = GALLERY_ITEMS.slice(0, 4);
   const galleryRoute = localizePath('/galerie', lang);
 
-  useScrollAnimation(sectionRef, () => {
-    gsap.utils.toArray<HTMLElement>('.gal-prev-item').forEach((card, index) => {
+  useScrollAnimation(sectionRef, (context) => {
+    const cards = gsap.utils.toArray<HTMLElement>('.gal-prev-item', sectionRef.current ?? undefined);
+    cards.forEach((card, index) => {
       const fromClip =
         index % 2 === 0 ? 'inset(8% 0% 8% 0%)' : 'inset(0% 8% 0% 8%)';
       gsap.fromTo(
@@ -36,7 +37,7 @@ export const GalleryPreviewSection: React.FC<GalleryPreviewSectionProps> = ({ la
           duration: 0.85,
           delay: (index % 2) * 0.1,
           ease: EASE.outCrisp,
-          clearProps: 'transform,clipPath',
+          clearProps: 'transform,opacity,clipPath',
           scrollTrigger: {
             trigger: card,
             start: SCROLL_DEFAULTS.start,
@@ -44,6 +45,21 @@ export const GalleryPreviewSection: React.FC<GalleryPreviewSectionProps> = ({ la
           },
         },
       );
+    });
+
+    context.add(() => {
+      const media = gsap.matchMedia();
+      media.add(MM_QUERIES.desktopFine, () => {
+        cards.forEach((card) => {
+          const photo = card.querySelector('.gallery-photo');
+          gsap.fromTo(photo, { yPercent: -3 }, {
+            yPercent: 3,
+            ease: 'none',
+            scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true },
+          });
+        });
+      });
+      return () => media.revert();
     });
   });
 
@@ -58,7 +74,7 @@ export const GalleryPreviewSection: React.FC<GalleryPreviewSectionProps> = ({ la
             <p className="font-mono text-[11px] uppercase tracking-wider text-[#8A8D98] dark:text-[#7F8BA3]">
               {lang === 'fr' ? 'GALERIE PHOTO' : 'GALLERY'}
             </p>
-            <AnimatedText mode="mask" className="mt-2">
+            <AnimatedText key={lang} mode="words" className="mt-2">
               <h2 className="text-4xl sm:text-5xl font-light tracking-[-0.03em] leading-[1.06] text-[#080808] dark:text-[#F4F6FB]">
                 {lang === 'fr' ? 'L’atmosphère FIT IN,' : 'Inside FIT IN,'}{' '}
                 <span className="text-[#8A8D98] dark:text-[#7F8BA3]">
@@ -94,20 +110,22 @@ export const GalleryPreviewSection: React.FC<GalleryPreviewSectionProps> = ({ la
               <Link
                 key={item.id}
                 to={galleryRoute}
-                className={`gal-prev-item group relative overflow-hidden rounded-[26px] bg-[#081B48] ${spanClass}`}
+                className={`gal-prev-item media-hover relative overflow-hidden rounded-[26px] bg-[#081B48] ${spanClass}`}
               >
-                <img
-                  src={item.src}
-                  alt={item.title[lang]}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                />
+                <div className="gallery-photo absolute -inset-y-[4%] inset-x-0">
+                  <img
+                    src={item.src}
+                    alt={item.title[lang]}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="media-hover-image h-full w-full object-cover"
+                  />
+                </div>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white flex items-end justify-between gap-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
+                <div className="media-hover-caption absolute inset-x-0 bottom-0 p-5 text-white flex items-end justify-between gap-3">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-wider text-white/75">
                       {item.categoryLabel[lang]}
@@ -119,6 +137,7 @@ export const GalleryPreviewSection: React.FC<GalleryPreviewSectionProps> = ({ la
                     </p>
                     <h3 className="mt-1 text-base font-medium">{item.title[lang]}</h3>
                   </div>
+                  <ArrowRight className="media-hover-arrow mb-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 </div>
               </Link>
             );
