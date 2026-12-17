@@ -1,4 +1,5 @@
 import { Lang, ServiceUniverseId } from '../types';
+import { MEDIA_ASSETS } from '../config/media';
 
 export interface ServiceUniverse {
   id: ServiceUniverseId;
@@ -52,9 +53,9 @@ export const SERVICES_UNIVERSES: ServiceUniverse[] = [
       en: 'Club hours confirmed directly with FIT IN reception (Yaoundé)',
     },
     ctaLabel: { fr: 'Réserver une visite', en: 'Book a Visit' },
-    image: '/images/facilities/fit-in-international-gym-yaounde.webp',
+    image: MEDIA_ASSETS.facilities.gymFloor,
     secondaryImage: null,
-    isIllustrativePhoto: true,
+    isIllustrativePhoto: false,
   },
   {
     id: 'wellness',
@@ -90,8 +91,8 @@ export const SERVICES_UNIVERSES: ServiceUniverse[] = [
       en: 'Included with Wellness or Premium plans. Towel recommended.',
     },
     ctaLabel: { fr: 'Réserver une expérience Wellness', en: 'Book Wellness Experience' },
-    image: '/images/facilities/sauna-hammam-fit-in-yaounde.webp',
-    isIllustrativePhoto: true,
+    image: MEDIA_ASSETS.facilities.wellnessSauna,
+    isIllustrativePhoto: false,
   },
   {
     id: 'clinique',
@@ -163,7 +164,7 @@ export const SERVICES_UNIVERSES: ServiceUniverse[] = [
       en: 'Full seasonal menu available directly at the club counter.',
     },
     ctaLabel: { fr: 'Découvrir l’expérience', en: 'Explore Lounge Access' },
-    image: '/images/facilities/coffee-shop-fit-in-yaounde.webp',
+    image: MEDIA_ASSETS.facilities.lounge,
     isIllustrativePhoto: false,
   },
   {
@@ -200,8 +201,7 @@ export const SERVICES_UNIVERSES: ServiceUniverse[] = [
       en: 'Advance reservation required; room capacity and slot availability are confirmed directly by our reception desk.',
     },
     ctaLabel: { fr: 'Demander une disponibilité', en: 'Request Availability' },
-    // Pending official Meeting Room photography (never substitute unrelated boxing portraits)
-    image: null,
-    isIllustrativePhoto: true,
+    image: MEDIA_ASSETS.facilities.meetingRoom,
+    isIllustrativePhoto: false,
   },
 ];

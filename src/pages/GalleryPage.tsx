@@ -113,8 +113,8 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ lang, onOpenBooking })
         titleLine2={lang === 'fr' ? 'AVANT DE LA VIVRE.' : 'BEFORE YOU LIVE IT.'}
         subtitle={
           lang === 'fr'
-            ? 'Photographies officielles du club et aperçus visuels de nos espaces à Yaoundé. Les visuels d’illustration sont clairement distingués des prises de vue réelles.'
-            : 'Official club photography and visual previews of our Yaoundé spaces. Illustrative visuals are transparently distinguished from authentic on-site photographs.'
+            ? 'Découvrez en photos nos espaces à Yaoundé et les moments forts de la communauté FIT IN.'
+            : 'Explore our Yaoundé club and highlights from the FIT IN community in photos.'
         }
       />
 
@@ -171,27 +171,14 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ lang, onOpenBooking })
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       className={`w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 ${
-                        item.aspect === 'tall'
-                          ? 'aspect-[3/4.2]'
-                          : item.aspect === 'portrait'
-                            ? 'aspect-[4/4.8]'
-                            : 'aspect-[16/11]'
+                        item.aspect === 'portrait' ? 'aspect-[4/5]' : 'aspect-[16/11]'
                       }`}
                     />
                   </div>
                   <figcaption className="p-5 space-y-1.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5">
-                    <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider">
-                      <span className="text-[#2463BF] dark:text-[#7BB0FF]">{item.categoryLabel[lang]}</span>
-                      <span className="text-[#8A8D98] dark:text-[#7F8BA3]">
-                        {item.isRealClubPhoto
-                          ? lang === 'fr'
-                            ? 'Photo officielle'
-                            : 'Official photo'
-                          : lang === 'fr'
-                            ? 'Visuel d’illustration'
-                            : 'Illustrative visual'}
-                      </span>
-                    </div>
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#2463BF] dark:text-[#7BB0FF]">
+                      {item.categoryLabel[lang]}
+                    </p>
                     <h3 className="text-base font-medium text-[#080808] dark:text-[#F4F6FB]">{item.title[lang]}</h3>
                     <p className="text-xs leading-relaxed text-[#5E626E] dark:text-[#94A3B8]">{item.caption[lang]}</p>
                   </figcaption>

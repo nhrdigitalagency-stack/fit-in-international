@@ -11,12 +11,42 @@ export type MediaValidationStatus = 'verified' | 'illustrative_pending_official'
 export interface MediaRegistryEntry {
   id: string;
   path: string;
-  category: 'hero' | 'coaches' | 'fitness' | 'wellness' | 'coffee-shop' | 'evenements' | 'pricing' | 'seo';
+  category: 'hero' | 'coaches' | 'fitness' | 'wellness' | 'coffee-shop' | 'salle-de-reunion' | 'evenements' | 'pricing' | 'seo';
   alt: Record<Lang, string>;
   provenance: MediaProvenance;
   validationStatus: MediaValidationStatus;
   rights: string;
 }
+
+/** Central media accessors. */
+export const MEDIA_ASSETS = {
+  hero: {
+    videoMp4: '/videos/hero-athlete-push-up.mp4',
+    fallbackImage: '/images/hero/hero-athlete-push-up-poster.webp',
+    miniCardImage: '/images/facilities/coffee-shop-fit-in-yaounde.webp',
+    ogImage: 'https://fitininternational.com/images/hero/og-fit-in-yaounde.jpg',
+  },
+  about: {
+    mainImage: '/images/facilities/facade-fit-in-yaounde.webp',
+  },
+  coaches: {
+    coach01: '/images/coaches/coach-force-fit-in-yaounde.webp',
+    coach02: '/images/coaches/coach-mobilite-fit-in-yaounde.webp',
+    coach03: '/images/coaches/coach-boxe-fit-in-yaounde.webp',
+  },
+  facilities: {
+    gymFloor: '/images/facilities/plateau-fitness-yaounde.webp',
+    wellnessSauna: '/images/facilities/sauna-bois-yaounde.webp',
+    coffeeShop: '/images/facilities/coffee-shop-fit-in-yaounde.webp',
+    lounge: '/images/facilities/lobby-fit-in-yaounde.webp',
+    meetingRoom: '/images/facilities/salle-reunion-yaounde.webp',
+    clubPoster: '/images/facilities/grille-abonnements-fit-in-yaounde.webp',
+  },
+  events: {
+    blueMotion: '/images/events/blue-motion-equipe.webp',
+    pinkTakeover: '/images/events/pink-takeover-yaounde.webp',
+  },
+} as const;
 
 export const MEDIA_REGISTRY: MediaRegistryEntry[] = [
   {
@@ -57,15 +87,27 @@ export const MEDIA_REGISTRY: MediaRegistryEntry[] = [
   },
   {
     id: 'blue-motion-event',
-    path: '/images/facilities/blue-motion-fit-in-yaounde.webp',
+    path: MEDIA_ASSETS.events.blueMotion,
     category: 'evenements',
     alt: {
-      fr: 'Membre de l’équipe FIT IN International lors de l’événement Blue Motion à Yaoundé',
-      en: 'FIT IN International team member during the Blue Motion event in Yaoundé',
+      fr: 'Photo de groupe lors de Blue Motion à Yaoundé',
+      en: 'Group photo at Blue Motion in Yaoundé',
     },
     provenance: 'official_fitin_photo',
     validationStatus: 'verified',
-    rights: 'Official FIT IN client photography (fit_in_photos_2__6_of_103)',
+    rights: 'FIT IN client photography (novembre bleu, 96 of 103)',
+  },
+  {
+    id: 'pink-takeover-event',
+    path: MEDIA_ASSETS.events.pinkTakeover,
+    category: 'evenements',
+    alt: {
+      fr: 'Arche de ballons roses à l’entrée de The Pink Takeover',
+      en: 'Pink balloon arch at the entrance to The Pink Takeover',
+    },
+    provenance: 'official_fitin_photo',
+    validationStatus: 'verified',
+    rights: 'FIT IN client photography (octobre rose, Fit In Rose-2)',
   },
   {
     id: 'pricing-grid-poster',
@@ -80,28 +122,40 @@ export const MEDIA_REGISTRY: MediaRegistryEntry[] = [
     rights: 'Official FIT IN promotional pricing sheet (not an interior facility photo)',
   },
   {
-    id: 'gym-floor-editorial',
-    path: '/images/facilities/fit-in-international-gym-yaounde.webp',
+    id: 'gym-floor',
+    path: MEDIA_ASSETS.facilities.gymFloor,
     category: 'fitness',
     alt: {
-      fr: 'Visuel éditorial d’ambiance musculation et studio fitness',
-      en: 'Illustrative editorial visual of strength and cardio studio atmosphere',
+      fr: 'Plateau de musculation et de cardio de FIT IN International',
+      en: 'Strength and cardio floor at FIT IN International',
     },
-    provenance: 'ai_editorial_illustration',
-    validationStatus: 'illustrative_pending_official',
-    rights: 'Illustrative editorial visual pending official 1st-floor gym photographs',
+    provenance: 'official_fitin_photo',
+    validationStatus: 'verified',
+    rights: 'FIT IN client photography (salle de sport, 18 of 139)',
   },
   {
-    id: 'wellness-sauna-editorial',
-    path: '/images/facilities/sauna-hammam-fit-in-yaounde.webp',
+    id: 'wellness-sauna',
+    path: MEDIA_ASSETS.facilities.wellnessSauna,
     category: 'wellness',
     alt: {
-      fr: 'Visuel éditorial d’ambiance sauna et espace de détente thermale',
-      en: 'Illustrative editorial visual of sauna and thermal relaxation atmosphere',
+      fr: 'Banquettes en bois dans le sauna FIT IN International',
+      en: 'Wooden benches inside the FIT IN International sauna',
     },
-    provenance: 'ai_editorial_illustration',
-    validationStatus: 'illustrative_pending_official',
-    rights: 'Illustrative editorial visual pending official Sauna & Hammam photographs',
+    provenance: 'official_fitin_photo',
+    validationStatus: 'verified',
+    rights: 'FIT IN client photography (sauna & Hamman, 121 of 139)',
+  },
+  {
+    id: 'meeting-room',
+    path: MEDIA_ASSETS.facilities.meetingRoom,
+    category: 'salle-de-reunion',
+    alt: {
+      fr: 'Table et fauteuils dans la salle de réunion FIT IN International',
+      en: 'Table and chairs in the FIT IN International meeting room',
+    },
+    provenance: 'official_fitin_photo',
+    validationStatus: 'verified',
+    rights: 'FIT IN client photography (salle de reunion, 108 of 139)',
   },
   {
     id: 'coach-force-editorial',
@@ -140,32 +194,3 @@ export const MEDIA_REGISTRY: MediaRegistryEntry[] = [
     rights: 'Illustrative AI portrait — must not be presented as a named FIT IN coach',
   },
 ];
-
-/**
- * Central media accessors.
- */
-export const MEDIA_ASSETS = {
-  hero: {
-    videoMp4: '/videos/hero-athlete-push-up.mp4',
-    fallbackImage: '/images/hero/hero-athlete-push-up-poster.webp',
-    miniCardImage: '/images/facilities/coffee-shop-fit-in-yaounde.webp',
-    ogImage: 'https://fitininternational.com/images/hero/og-fit-in-yaounde.jpg',
-  },
-  about: {
-    mainImage: '/images/facilities/coffee-shop-fit-in-yaounde.webp',
-  },
-  coaches: {
-    coach01: '/images/coaches/coach-force-fit-in-yaounde.webp',
-    coach02: '/images/coaches/coach-mobilite-fit-in-yaounde.webp',
-    coach03: '/images/coaches/coach-boxe-fit-in-yaounde.webp',
-  },
-  facilities: {
-    gymFloor: '/images/facilities/fit-in-international-gym-yaounde.webp',
-    wellnessSauna: '/images/facilities/sauna-hammam-fit-in-yaounde.webp',
-    coffeeShop: '/images/facilities/coffee-shop-fit-in-yaounde.webp',
-    clubPoster: '/images/facilities/grille-abonnements-fit-in-yaounde.webp',
-  },
-  events: {
-    blueMotion: '/images/facilities/blue-motion-fit-in-yaounde.webp',
-  },
-} as const;

@@ -198,7 +198,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ lang, onOpenBooking }) => 
             <div className="overflow-hidden rounded-[28px] aspect-[4/4.6]">
               <EditorialImage
                 src={MEDIA_ASSETS.about.mainImage}
-                alt="Coffee Shop FIT IN International Yaoundé"
+                alt={lang === 'fr' ? 'Façade du club FIT IN International à Yaoundé' : 'FIT IN International club exterior in Yaoundé'}
                 className="h-full w-full"
                 variant="horizontal"
                 parallax

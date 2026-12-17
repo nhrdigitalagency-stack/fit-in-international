@@ -1,4 +1,5 @@
 import { Lang } from '../types';
+import { MEDIA_ASSETS } from '../config/media';
 
 export type EventStatus = 'upcoming' | 'ongoing' | 'past' | 'cancelled' | 'tbd';
 export type RegistrationStatus = 'open' | 'closed' | 'info_only';
@@ -191,7 +192,7 @@ export const CLUB_EVENTS: ClubEvent[] = [
       fr: 'Édition clôturée.',
       en: 'Edition concluded.',
     },
-    image: '/images/facilities/blue-motion-fit-in-yaounde.webp',
+    image: MEDIA_ASSETS.events.blueMotion,
     hasGalleryPhotos: true,
   },
   {
@@ -237,14 +238,14 @@ export const CLUB_EVENTS: ClubEvent[] = [
       ],
     },
     conditions: {
-      fr: 'Édition passée — inscriptions closes. Photographies officielles en attente de publication.',
-      en: 'Past edition — registration closed. Official photography pending release.',
+      fr: 'Édition passée. Retrouvez les photos dans la galerie.',
+      en: 'Past edition. Find the photos in the gallery.',
     },
     priceNote: {
       fr: 'Édition clôturée.',
       en: 'Edition concluded.',
     },
-    image: null,
-    hasGalleryPhotos: false,
+    image: MEDIA_ASSETS.events.pinkTakeover,
+    hasGalleryPhotos: true,
   },
 ];

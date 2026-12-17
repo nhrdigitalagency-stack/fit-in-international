@@ -129,11 +129,6 @@ export const GalleryPreviewSection: React.FC<GalleryPreviewSectionProps> = ({ la
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-wider text-white/75">
                       {item.categoryLabel[lang]}
-                      {!item.isRealClubPhoto
-                        ? lang === 'fr'
-                          ? ' · Illustration'
-                          : ' · Illustrative'
-                        : ''}
                     </p>
                     <h3 className="mt-1 text-base font-medium">{item.title[lang]}</h3>
                   </div>

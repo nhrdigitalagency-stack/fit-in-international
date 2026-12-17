@@ -125,7 +125,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
           <img
             ref={bgImgRef}
             src={MEDIA_ASSETS.facilities.wellnessSauna}
-            alt="FIT IN Experience"
+            alt={lang === 'fr' ? 'Banquettes en bois du sauna FIT IN' : 'Wooden benches inside the FIT IN sauna'}
             loading="lazy"
             referrerPolicy="no-referrer"
             className="h-[118%] w-full object-cover opacity-35"

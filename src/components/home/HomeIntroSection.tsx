@@ -108,8 +108,8 @@ export const HomeIntroSection: React.FC<HomeIntroSectionProps> = ({ lang }) => {
         <div className="lg:col-span-5">
           <div className="relative overflow-hidden rounded-[28px] bg-[#081B48] aspect-[4/5]">
             <EditorialImage
-              src={MEDIA_ASSETS.about.mainImage}
-              alt="Coffee Shop FIT IN International Yaoundé"
+              src={MEDIA_ASSETS.facilities.lounge}
+              alt={lang === 'fr' ? 'Salon du club FIT IN International' : 'FIT IN International club lounge'}
               className="h-full w-full"
               variant="vertical"
               parallax

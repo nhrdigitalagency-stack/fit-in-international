@@ -1,88 +1,206 @@
-import { Lang } from '../types';
+import { MEDIA_ASSETS } from '../config/media';
+import { LocalizedText } from '../types';
 
-export type GalleryCategory =
-  | 'all'
-  | 'fitness'
-  | 'wellness'
-  | 'coffee-shop'
-  | 'evenements';
+const categoryLabels = {
+  all: { fr: 'Tout', en: 'All' },
+  club: { fr: 'Le club', en: 'The club' },
+  fitness: { fr: 'Fitness', en: 'Fitness' },
+  wellness: { fr: 'Sauna & Hammam', en: 'Sauna & Hammam' },
+  'coffee-shop': { fr: 'Coffee Shop & Lobby', en: 'Coffee Shop & Lobby' },
+  'salle-de-reunion': { fr: 'Salle de réunion', en: 'Meeting Room' },
+  evenements: { fr: 'Événements', en: 'Events' },
+};
+
+export type GalleryCategory = keyof typeof categoryLabels;
 
 export interface GalleryMediaItem {
   id: string;
   category: Exclude<GalleryCategory, 'all'>;
-  categoryLabel: Record<Lang, string>;
-  title: Record<Lang, string>;
-  caption: Record<Lang, string>;
+  categoryLabel: LocalizedText;
+  title: LocalizedText;
+  caption: LocalizedText;
   src: string;
-  aspect: 'portrait' | 'landscape' | 'tall';
-  isRealClubPhoto: boolean;
+  aspect: 'portrait' | 'landscape';
 }
 
-export const GALLERY_CATEGORIES: { key: GalleryCategory; label: Record<Lang, string> }[] = [
-  { key: 'all', label: { fr: 'Tout', en: 'All' } },
-  { key: 'coffee-shop', label: { fr: 'Coffee Shop', en: 'Coffee Shop' } },
-  { key: 'evenements', label: { fr: 'Événements', en: 'Events' } },
-  { key: 'fitness', label: { fr: 'Fitness (Aperçus)', en: 'Fitness (Previews)' } },
-  { key: 'wellness', label: { fr: 'Wellness (Aperçus)', en: 'Wellness (Previews)' } },
+const categoryOrder: GalleryCategory[] = [
+  'all', 'club', 'fitness', 'wellness', 'coffee-shop', 'salle-de-reunion', 'evenements',
 ];
 
-/**
- * Institutional gallery items.
- * - Promotional rate sheets are kept out of the institutional photo gallery.
- * - Clinic and Meeting Room categories are omitted until official photographs are delivered
- *   rather than displaying unrelated coach portraits.
- */
-export const GALLERY_ITEMS: GalleryMediaItem[] = [
+export const GALLERY_CATEGORIES = categoryOrder.map((key) => ({ key, label: categoryLabels[key] }));
+
+const photos: Omit<GalleryMediaItem, 'categoryLabel'>[] = [
   {
-    id: 'gal-coffee',
-    category: 'coffee-shop',
-    categoryLabel: { fr: 'Coffee Shop', en: 'Coffee Shop' },
-    title: { fr: 'Coffee Shop FIT IN — Boisson signature', en: 'FIT IN Coffee Shop — Signature Drink' },
-    caption: {
-      fr: 'Photographie officielle prise au sein du Coffee Shop FIT IN International à Yaoundé.',
-      en: 'Official photograph captured inside FIT IN International’s Coffee Shop in Yaoundé.',
-    },
-    src: '/images/facilities/coffee-shop-fit-in-yaounde.webp',
+    id: 'club-facade',
+    category: 'club',
+    title: { fr: 'FIT IN International à Yaoundé', en: 'FIT IN International in Yaoundé' },
+    caption: { fr: 'La façade du club à Golf Bastos.', en: 'The club exterior in Golf Bastos.' },
+    src: MEDIA_ASSETS.about.mainImage,
     aspect: 'portrait',
-    isRealClubPhoto: true,
   },
   {
     id: 'gal-blue-motion',
     category: 'evenements',
-    categoryLabel: { fr: 'Événements', en: 'Events' },
-    title: { fr: 'Blue Motion — Novembre Bleu 2026', en: 'Blue Motion — Blue November 2026' },
-    caption: {
-      fr: 'Photographie officielle de l’équipe et de la communauté FIT IN lors de Blue Motion (25 novembre 2026).',
-      en: 'Official photo of the FIT IN team and community during Blue Motion (November 25, 2026).',
-    },
-    src: '/images/facilities/blue-motion-fit-in-yaounde.webp',
+    title: { fr: 'Blue Motion · Novembre Bleu', en: 'Blue Motion · Blue November' },
+    caption: { fr: 'Photo de groupe des participants à Blue Motion.', en: 'Group photo of Blue Motion participants.' },
+    src: MEDIA_ASSETS.events.blueMotion,
     aspect: 'landscape',
-    isRealClubPhoto: true,
   },
   {
-    id: 'gal-gym-concept',
-    category: 'fitness',
-    categoryLabel: { fr: 'Fitness', en: 'Fitness' },
-    title: { fr: 'Ambiance Plateau Musculation & Cardio', en: 'Strength & Cardio Studio Atmosphere' },
-    caption: {
-      fr: 'Visuel éditorial d’illustration — photographies officielles du plateau musculation en cours d’intégration.',
-      en: 'Illustrative editorial visual — official 1st-floor facility photography pending release.',
-    },
-    src: '/images/facilities/fit-in-international-gym-yaounde.webp',
-    aspect: 'landscape',
-    isRealClubPhoto: false,
-  },
-  {
-    id: 'gal-wellness-concept',
+    id: 'wellness-sauna',
     category: 'wellness',
-    categoryLabel: { fr: 'Wellness', en: 'Wellness' },
-    title: { fr: 'Ambiance Sauna & Hammam', en: 'Sauna & Hammam Atmosphere' },
-    caption: {
-      fr: 'Visuel éditorial d’illustration représentant l’univers thermique Sauna & Hammam.',
-      en: 'Illustrative editorial visual representing the Sauna & Hammam thermal suite.',
-    },
-    src: '/images/facilities/sauna-hammam-fit-in-yaounde.webp',
+    title: { fr: 'Le sauna', en: 'The sauna' },
+    caption: { fr: 'Les banquettes en bois de l’espace sauna.', en: 'The wooden benches inside the sauna.' },
+    src: MEDIA_ASSETS.facilities.wellnessSauna,
     aspect: 'portrait',
-    isRealClubPhoto: false,
+  },
+  {
+    id: 'pink-takeover',
+    category: 'evenements',
+    title: { fr: 'The Pink Takeover · Octobre Rose', en: 'The Pink Takeover · Pink October' },
+    caption: { fr: 'L’arche rose à l’entrée de l’événement.', en: 'The pink balloon arch at the event entrance.' },
+    src: MEDIA_ASSETS.events.pinkTakeover,
+    aspect: 'landscape',
+  },
+  {
+    id: 'fitness-floor',
+    category: 'fitness',
+    title: { fr: 'Le plateau fitness', en: 'The fitness floor' },
+    caption: { fr: 'La zone d’entraînement et ses équipements, côté baies vitrées.', en: 'Training equipment beside the club’s large windows.' },
+    src: MEDIA_ASSETS.facilities.gymFloor,
+    aspect: 'portrait',
+  },
+  {
+    id: 'club-lobby',
+    category: 'coffee-shop',
+    title: { fr: 'Le Lobby', en: 'The lobby' },
+    caption: { fr: 'Les fauteuils et tables du salon du club.', en: 'The club lounge with armchairs and tables.' },
+    src: MEDIA_ASSETS.facilities.lounge,
+    aspect: 'portrait',
+  },
+  {
+    id: 'meeting-room',
+    category: 'salle-de-reunion',
+    title: { fr: 'La salle de réunion', en: 'The meeting room' },
+    caption: { fr: 'La table de réunion et ses fauteuils.', en: 'The meeting table and its chairs.' },
+    src: MEDIA_ASSETS.facilities.meetingRoom,
+    aspect: 'portrait',
+  },
+  {
+    id: 'fitness-track',
+    category: 'fitness',
+    title: { fr: 'La piste d’entraînement', en: 'The training track' },
+    caption: { fr: 'La piste de gazon au milieu du plateau fitness.', en: 'The turf track through the middle of the fitness floor.' },
+    src: '/images/facilities/piste-entrainement-yaounde.webp',
+    aspect: 'portrait',
+  },
+  {
+    id: 'wellness-hammam',
+    category: 'wellness',
+    title: { fr: 'Le hammam', en: 'The hammam' },
+    caption: { fr: 'La banquette carrelée de l’espace vapeur.', en: 'The tiled bench in the steam room.' },
+    src: '/images/facilities/hammam-fit-in-yaounde.webp',
+    aspect: 'portrait',
+  },
+  {
+    id: 'blue-motion-spinning',
+    category: 'evenements',
+    title: { fr: 'Spinning à Blue Motion', en: 'Spinning at Blue Motion' },
+    caption: { fr: 'Les participants en mouvement sur les vélos.', en: 'Participants riding stationary bikes together.' },
+    src: '/images/events/blue-motion-spinning.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'pink-takeover-talk',
+    category: 'evenements',
+    title: { fr: 'Échanges pendant Octobre Rose', en: 'Discussion during Pink October' },
+    caption: { fr: 'Le public réuni pour un temps de sensibilisation.', en: 'Attendees gathered for an awareness session.' },
+    src: '/images/events/pink-takeover-echanges.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'fitness-cardio',
+    category: 'fitness',
+    title: { fr: 'L’espace cardio', en: 'The cardio area' },
+    caption: { fr: 'Une rangée de machines cardio le long des fenêtres.', en: 'A row of cardio machines along the windows.' },
+    src: '/images/facilities/espace-cardio-yaounde.webp',
+    aspect: 'portrait',
+  },
+  {
+    id: 'fitness-dumbbells',
+    category: 'fitness',
+    title: { fr: 'Les haltères', en: 'The dumbbells' },
+    caption: { fr: 'Les charges libres du plateau de musculation.', en: 'Free weights on the strength floor.' },
+    src: '/images/facilities/halteres-fit-in-yaounde.webp',
+    aspect: 'portrait',
+  },
+  {
+    id: 'coffee-drink',
+    category: 'coffee-shop',
+    title: { fr: 'Une boisson au Coffee Shop', en: 'A drink at the Coffee Shop' },
+    caption: { fr: 'L’une des boissons servies au club.', en: 'One of the drinks served at the club.' },
+    src: MEDIA_ASSETS.facilities.coffeeShop,
+    aspect: 'portrait',
+  },
+  {
+    id: 'coffee-food',
+    category: 'coffee-shop',
+    title: { fr: 'Une assiette au Coffee Shop', en: 'A dish at the Coffee Shop' },
+    caption: { fr: 'Une salade servie au Coffee Shop du club.', en: 'A salad served at the club’s Coffee Shop.' },
+    src: '/images/facilities/assiette-coffee-shop-yaounde.webp',
+    aspect: 'portrait',
+  },
+  {
+    id: 'lounge-seating',
+    category: 'coffee-shop',
+    title: { fr: 'Le salon de détente', en: 'The relaxation lounge' },
+    caption: { fr: 'Les fauteuils du salon au pied des grandes fenêtres.', en: 'Lounge chairs beside the tall windows.' },
+    src: '/images/facilities/salon-detente-yaounde.webp',
+    aspect: 'portrait',
+  },
+  {
+    id: 'meeting-table',
+    category: 'salle-de-reunion',
+    title: { fr: 'Autour de la table de réunion', en: 'Around the meeting table' },
+    caption: { fr: 'Vue de la salle depuis le bout de la table.', en: 'A view of the room from the end of the table.' },
+    src: '/images/facilities/table-reunion-yaounde.webp',
+    aspect: 'portrait',
+  },
+  {
+    id: 'blue-motion-awareness',
+    category: 'evenements',
+    title: { fr: 'Sensibilisation Novembre Bleu', en: 'Blue November awareness session' },
+    caption: { fr: 'Le public réuni au club pendant Blue Motion.', en: 'Attendees gathered at the club during Blue Motion.' },
+    src: '/images/events/blue-motion-sensibilisation.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'blue-motion-group',
+    category: 'evenements',
+    title: { fr: 'Séance collective Blue Motion', en: 'Blue Motion group workout' },
+    caption: { fr: 'Les participants s’entraînent ensemble sur le plateau fitness.', en: 'Participants exercising together on the fitness floor.' },
+    src: '/images/events/blue-motion-activite-collective.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'pink-takeover-portraits',
+    category: 'evenements',
+    title: { fr: 'Portraits à The Pink Takeover', en: 'Portraits at The Pink Takeover' },
+    caption: { fr: 'Deux participantes posent devant le décor rose.', en: 'Two attendees pose in front of the pink backdrop.' },
+    src: '/images/events/pink-takeover-participantes.webp',
+    aspect: 'landscape',
+  },
+  {
+    id: 'pink-takeover-gathering',
+    category: 'evenements',
+    title: { fr: 'Le club pendant Octobre Rose', en: 'The club during Pink October' },
+    caption: { fr: 'Les invités échangent dans le Lobby du club.', en: 'Guests talk together in the club lobby.' },
+    src: '/images/events/pink-takeover-accueil.webp',
+    aspect: 'landscape',
   },
 ];
+
+export const GALLERY_ITEMS: GalleryMediaItem[] = photos.map((photo) => ({
+  ...photo,
+  categoryLabel: categoryLabels[photo.category],
+}));
